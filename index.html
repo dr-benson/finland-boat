@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finland boat in 3D</title>
+<meta name="claude:search" content="Interactive 3D viewer of the Finland boat, an open wooden-style boat with a solar canopy and electric outboard. Drag to rotate, pinch or scroll to zoom, and switch between passenger, cargo and cruise layouts. Shown under way with a foaming wake, in a mangrove inlet with a channel leading out to open sea.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<style>
+/* One fixed daylight palette in both themes: sea blue, lumber cream, lifejacket orange. */
+:root{--sea:#0b3a52;--cream:#f6efd2;--orange:#f0662a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#3f8fb8;color:var(--cream);color-scheme:light;font:500 16px/1.4 Barlow,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+button{font:600 15px/1.1 Barlow,system-ui,sans-serif;color:var(--cream);background:none;border:0;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
+.bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#0b3a52eb;border-radius:14px;padding:6px}
+.row{display:flex;gap:4px}.row button{flex:1 1 auto;padding:0 5px;white-space:nowrap}
+#opts button[aria-pressed=true]{background:var(--orange);color:#1d0d04}
+#views{border-top:1px solid #f6efd233;margin-top:6px;padding-top:4px}
+#views button{font-weight:500}
+@media(hover:hover){button:hover{background:#f6efd222}}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#0b3a52;transition:opacity .5s;padding:24px}
+#load.off{opacity:0;pointer-events:none}
+#load div{width:220px;height:8px;border-radius:4px;background:#f6efd233;overflow:hidden;margin:auto}
+#load i{display:block;height:100%;width:0;background:var(--orange)}
+@media(max-height:420px){#views{display:none}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D model of the Finland boat. Drag to rotate, pinch or scroll to zoom, or use the arrow, plus and minus keys."></canvas>
+<div class="bar">
+  <div class="row" id="opts" role="group" aria-label="Layout">
+    <button data-o="passengers" aria-pressed="true">Passengers</button>
+    <button data-o="cargo" aria-pressed="false">Cargo</button>
+    <button data-o="tourists" aria-pressed="false">Cruise</button>
+  </div>
+  <div class="row" id="views" role="group" aria-label="View">
+    <button data-v="bow">Bow</button><button data-v="stern">Stern</button><button data-v="side">Side</button><button data-v="above">Above</button><button data-v="aboard">Aboard</button><button id="motion" aria-pressed="false">Pause sea</button>
+  </div>
+</div>
+<div id="load" role="status"><span id="msg">Loading the boat…</span><div><i id="p"></i></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+// If the 3D library itself cannot load, say so rather than sit on the progress bar.
+addEventListener('error',e=>{if(!window.started)document.getElementById('msg').textContent='The 3D view could not load. Check your connection and reload.'},true);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+window.started=true;
+const $=i=>document.getElementById(i),OPTS=['passengers','cargo','tourists'];
+const EXT='glb';                       // model file extension
+const KB={boat:2214,scene:144,passengers:1109,cargo:1584,tourists:1520};   // for the progress bar
+const canvas=$('c');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
+catch(e){$('msg').textContent='This browser cannot show 3D (WebGL is off).';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.NoToneMapping;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+
+// Axes: metres, x forward, y up, z to starboard. Origin is 4 m forward of the transom on the base line.
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.2,6000);
+const ctl=new OrbitControls(camera,canvas);
+Object.assign(ctl,{enableDamping:true,dampingFactor:.08,minDistance:1.6,maxDistance:32,maxPolarAngle:1.5,rotateSpeed:.7});
+const sun=new THREE.DirectionalLight('#fff3dc',2.5);
+sun.position.set(-5,13,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
+Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:2,far:32});
+scene.add(sun,new THREE.HemisphereLight('#fff6ea','#b9a98c',1.75));
+
+// Ripples: a small tiling normal map, drawn twice at different speeds.
+function ripples(){
+  const n=256,h=new Float32Array(n*n),d=new Uint8Array(n*n*4),W=[];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<34;i++){const a=Math.round((r()-.5)*18),b=Math.round((r()-.5)*18);if(a||b)W.push([a,b,r()*6.28,1/Math.hypot(a,b)])}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0;for(const[a,b,p,A]of W)v+=A*Math.sin(6.28318*(a*x+b*y)/n+p);h[y*n+x]=v}
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(h[y*n+(x+1)%n]-h[y*n+(x+n-1)%n])*2.2,Y=(h[(y+1)%n*n+x]-h[(y+n-1)%n*n+x])*2.2,l=Math.hypot(X,Y,1),i=(y*n+x)*4;
+    d[i]=127-127*X/l;d[i+1]=127-127*Y/l;d[i+2]=127+127/l;d[i+3]=255}
+  const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
+
+// Foam: red is soft cloudy noise, green a lacy web of bubbles. Both tile.
+function foamMap(){
+  const n=256,d=new Uint8Array(n*n*4);let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const grid=k=>{const g=Float32Array.from({length:k*k},r);return(x,y)=>{x*=k;y*=k;const i=x|0,j=y|0,f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h),q=(a,b)=>g[(b%k)*k+a%k];
+    return(q(i,j)*(1-u)+q(i+1,j)*u)*(1-v)+(q(i,j+1)*(1-u)+q(i+1,j+1)*u)*v}};
+  const G=[6,12,24,48,96].map(grid);
+  const cells=k=>{const c=Array.from({length:k*k},()=>[r(),r()]);return(x,y)=>{x*=k;y*=k;const i=x|0,j=y|0;let a=9,b=9;
+    for(let q=-1;q<2;q++)for(let p=-1;p<2;p++){const o=c[((j+q+k)%k)*k+(i+p+k)%k],e=Math.hypot(i+p+o[0]-x,j+q+o[1]-y);if(e<a){b=a;a=e}else if(e<b)b=e}return b-a}};
+  const A=cells(13),B=cells(31);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x/n,Y=y/n,i=(y*n+x)*4;let v=0,w=.5;for(const g of G){v+=w*g(X,Y);w*=.55}
+    d[i]=255*Math.min(1,Math.max(0,(v/1.05-.25)*1.9));d[i+1]=255*Math.max(0,1-Math.min(A(X,Y)*2.3,B(X,Y)*2.6+.25));d[i+3]=255}
+  const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
+// Half-breadth of the hull at the waterline, every 0.3565 m from x = -3.9 m.
+const HULL=[.71,.77,.82,.86,.9,.93,.96,.97,.98,.97,.96,.94,.91,.87,.82,.76,.69,.61,.5,.38,.27,.15,.05,.02];
+const level={value:.397},foamT={value:foamMap()};
+const time={value:0},rip={value:ripples()};
+const sea=new THREE.MeshStandardMaterial({color:'#14809a',roughness:.2,transparent:true,opacity:.9,envMapIntensity:.75});
+sea.onBeforeCompile=s=>{s.uniforms.uT=time;s.uniforms.uR=rip;s.uniforms.uF=foamT;s.uniforms.uL=level;s.uniforms.uH={value:HULL};
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
+  // Ease the waves flat towards the edge of the modelled sea so it meets the open sea cleanly.
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uL;')
+  .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(mix(normal,vec3(0.,1.,0.),smoothstep(45.,90.,length(position.xz))));')
+  .replace('#include <begin_vertex>','vec3 transformed=position;')
+  .replace('vW=(','float ed=smoothstep(60.,92.,max(abs(transformed.x),abs(transformed.z)));vec4 wp=modelMatrix*vec4(transformed,1.);wp.y=mix(wp.y,uL,ed);mvPosition=viewMatrix*wp;gl_Position=projectionMatrix*mvPosition;\nvW=(')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform float uT,uL,uH[24];uniform sampler2D uR,uF;float foam,slick,milk;')
+  // 2.57 m/s is the 5 knots the wake was worked out for.
+  .replace('#include <normal_fragment_maps>',`vec2 w=vW.xz+vec2(2.57*uT,0.);
+   vec3 r=texture2D(uR,w/5.+vec2(0.,uT*.03)).xyz+texture2D(uR,w.yx/8.3+vec2(uT*.04,0.)).xyz-1.;
+   float fade=1./(1.+length(vW-cameraPosition)*.05);
+   normal=normalize(normal+(viewMatrix*vec4(r.x-foam*(fn.r-.5)*1.5,0.,r.y+foam*(fn.g-.5)*.9,0.)).xyz*.34*fade*(1.-.6*slick));`)
+  .replace('#include <color_fragment>',`
+   float aft=-3.95-vW.x, lat=abs(vW.z), flow=2.57*uT;
+   // the churned water drifts back with the sea, and slowly curdles as it goes
+   vec2 p=vec2(vW.x+flow,vW.z);
+   vec2 wob=texture2D(uF,p/9.+vec2(0.,uT*.012)).rg-.5;
+   vec4 fn=texture2D(uF,p*vec2(.16,.3)+wob*.08),fb=texture2D(uF,p*vec2(.47,.62)+wob*.1+.37),fc=texture2D(uF,p*vec2(.055,.13)+.71);
+   float tex=fn.r*.5+fb.r*.28+fc.r*.22, web=max(fn.g*.8,fb.g);
+   // behind the transom: propeller race in the middle, two shear lines off the corners
+   float on=smoothstep(-.06,.12,aft), a=max(aft,0.);
+   float race=.34+.16*pow(a,.62), edge=.72+.075*a/(1.+a*.02);
+   float q=lat/race, core=exp(-q*q*1.1)*(.5*exp(-a/2.2)+.3*exp(-a/9.));
+   float sh=(lat-edge+wob.x*.5)/(.13+.03*a), shear=exp(-sh*sh)*(.3*exp(-a/2.5)+.17*exp(-a/13.));
+   float fill=smoothstep(edge+.25,edge*.3,lat)*(.1*exp(-a/3.)+.21*exp(-a/16.));
+   float dens=on*(core+shear+fill);
+   // along the hull: a thin line of foam, thicker where the bow wave curls off and again near the stern
+   float hx=(vW.x+3.9)/.3565; int hi=int(clamp(hx,0.,22.)); float hb=mix(uH[hi],uH[hi+1],clamp(hx-float(hi),0.,1.));
+   float along=step(-3.95,vW.x)*step(vW.x,4.1), off=lat-hb, fromBow=4.05-vW.x;
+   float peel=max(0.,fromBow)*.1, bw=(off-peel*.8)/(.07+.05*max(fromBow,0.));
+   dens+=along*(.62*exp(-max(off,0.)/(.045+.02*max(fromBow,0.)/2.))*(.55+.45*exp(-fromBow/1.6))+.5*exp(-bw*bw)*exp(-max(fromBow,0.)/1.7)*step(0.,fromBow+.15));
+   // a little white on the steepest crests close by
+   dens+=.5*smoothstep(.075,.14,vW.y-uL)*smoothstep(11.,4.,length(vW.xz))*fc.r;
+   foam=smoothstep(.98-dens,1.4-dens,tex*.75+web*.38)*smoothstep(.04,.25,dens);
+   foam=clamp(foam*(.35+.95*web+.3*smoothstep(.5,.9,dens)),0.,.96);
+   // pale, bubbly water under the foam, and the smooth lane that lasts long after the foam has gone
+   milk=clamp(on*(exp(-q*q*.7)*(.55*exp(-a/9.)+.12*exp(-a/28.))+fill*.5),0.,.7);
+   slick=on*smoothstep(edge+.5,edge*.5,lat+wob.y*.7)*exp(-a/55.);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.42,.47),milk);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.7,.71),foam);
+   diffuseColor.a=mix(diffuseColor.a,1.,max(foam,milk));`)
+  .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness+.06*slick,.95,foam);')};
+
+// Open sea from the edge of the modelled water to the horizon, and haze to soften it.
+{const g=new THREE.Shape([[-4e3,-4e3],[4e3,-4e3],[4e3,4e3],[-4e3,4e3]].map(a=>new THREE.Vector2(...a)));
+ g.holes.push(new THREE.Path([[-97.6,-97.6],[-97.6,97.6],[97.6,97.6],[97.6,-97.6]].map(a=>new THREE.Vector2(...a))));
+ const m=new THREE.Mesh(new THREE.ShapeGeometry(g).rotateX(-Math.PI/2),sea);m.renderOrder=1;scene.add(m)}
+scene.fog=new THREE.FogExp2('#cbdfe9',.00062);
+const LEVEL={passengers:.397,cargo:.388,tourists:.408},TILT={passengers:.00799,cargo:0,tourists:0};
+const gl=new GLTFLoader(),got={},groups={};
+// Fetch a model file, counting bytes for the progress bar. A .json file holds the same GLB as base64 text.
+async function read(name,onp){
+  const r=await fetch(`${name}.${EXT}`);if(!r.ok)throw Error(name+' '+r.status);
+  const rd=r.body.getReader(),parts=[];got[name]=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got[name]+=value.length*(EXT==='json'?.75:1);onp?.()}
+  const blob=new Blob(parts);if(EXT!=='json')return blob.arrayBuffer();
+  const t=atob(JSON.parse(await blob.text())[0]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer}
+function load(name,onp){return groups[name]??=read(name,onp).then(buf=>gl.parseAsync(buf,'')).then(g=>{
+  g.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material,n=m.name;
+    if(n==='Sea water'){o.material=sea;o.receiveShadow=true;o.renderOrder=1;return}
+    if(m.map)m.map.anisotropy=8;
+    if(name==='scene'){m.map.wrapT=THREE.ClampToEdgeWrapping;m.map.needsUpdate=true;o.material=new THREE.MeshBasicMaterial({map:m.map,alphaTest:n.includes('sand')?0:.4,side:THREE.DoubleSide});return}
+    o.castShadow=o.receiveShadow=true;m.envMapIntensity=.18});
+  scene.add(g.scene);g.scene.visible=name==='boat'||name==='scene';return g.scene}).catch(e=>{delete groups[name];throw e})}
+
+let current='',want='';
+async function show(o){
+  want=o;
+  for(const b of $('opts').children){b.setAttribute('aria-pressed',b.dataset.o===o);if(b.dataset.o===o)b.setAttribute('aria-busy','true')}
+  try{await load(o)}catch(e){if(want===o&&current){want=current;for(const b of $('opts').children)b.setAttribute('aria-pressed',b.dataset.o===current)}throw e}
+  finally{for(const b of $('opts').children)b.removeAttribute('aria-busy')}
+  if(want!==o)return;
+  for(const k of OPTS)if(groups[k])groups[k].then(g=>{g.visible=k===want;renderer.shadowMap.needsUpdate=true});
+  // Each load trims the boat a little differently; the sea stays level.
+  level.value=LEVEL[o];const g=await groups[o],b=await groups.boat;g.rotation.z=b.rotation.z=TILT[o];
+  current=o}
+
+// Camera views. Distances grow on narrow screens so the whole boat fits.
+const V={bow:[[9.2,3.1,7.4],[.2,1.05,0]],stern:[[-12.2,3.5,-3.9],[.6,1.15,.25]],side:[[.3,2,11.8],[.3,1.1,0]],aboard:[[3.1,2.25,.45],[-1.6,.95,0]]};
+let fly=null;
+function view(n,now){const tall=camera.aspect<1,[p,t]=(n==='above'?(tall?[[-3.2,15.5,.01],[-.6,.5,0]]:[[-.6,15,2.6],[-.6,.5,0]]):V[n]).map(a=>new THREE.Vector3(...a));
+  if(n!=='aboard'&&n!=='above'){const f=Math.min(n==='side'?1.95:1.4,Math.max(1,1.45/camera.aspect));p.sub(t).multiplyScalar(f).add(t)}
+  p.y=Math.max(p.y,.9);
+  if(now||still.matches){camera.position.copy(p);ctl.target.copy(t);ctl.update();fly=null}
+  else fly={p0:camera.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
+const still=matchMedia('(prefers-reduced-motion:reduce)');let paused=still.matches;
+function label(){$('motion').textContent=paused?'Play sea':'Pause sea';$('motion').setAttribute('aria-pressed',paused)}label();
+ctl.addEventListener('start',()=>fly=null);
+$('motion').onclick=()=>{paused=!paused;label()};
+$('views').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)view(v)});
+$('opts').addEventListener('click',e=>{const o=e.target.dataset.o;if(o){show(o).catch(()=>{});try{history.replaceState(null,'','#'+o)}catch{}}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(OPTS.includes(h))show(h).catch(()=>{})});
+canvas.addEventListener('keydown',e=>{const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(ctl.target)),k=e.key;
+  if(k==='ArrowLeft')s.theta-=.12;else if(k==='ArrowRight')s.theta+=.12;else if(k==='ArrowUp')s.phi-=.08;else if(k==='ArrowDown')s.phi+=.08;
+  else if(k==='+'||k==='=')s.radius*=.9;else if(k==='-')s.radius*=1.1;else return;
+  e.preventDefault();fly=null;s.phi=Math.min(ctl.maxPolarAngle,Math.max(.05,s.phi));s.radius=Math.min(32,Math.max(1.6,s.radius));
+  camera.position.setFromSpherical(s).add(ctl.target)});
+const lo=new THREE.Vector3(-4,.5,-1.2),hi=new THREE.Vector3(4.6,2.2,1.2);
+
+function size(){const w=innerWidth,h=innerHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?48:38;
+  // Lift the picture clear of the buttons.
+  camera.setViewOffset(w,h,0,Math.min(50,h*.05),w,h);camera.updateProjectionMatrix()}
+addEventListener('resize',size);size();view('bow',true);
+let last=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!paused)time.value=(time.value+dt)%3320;
+  if(fly){let k=Math.min(1,(t-fly.s)/1100);const e=k*k*(3-2*k);
+    ctl.target.lerpVectors(fly.t0,fly.t,e);
+    const a=new THREE.Spherical().setFromVector3(fly.p0.clone().sub(fly.t0)),b=new THREE.Spherical().setFromVector3(fly.p.clone().sub(fly.t));
+    let d=b.theta-a.theta;d-=Math.PI*2*Math.round(d/Math.PI/2);
+    camera.position.setFromSphericalCoords(a.radius+(b.radius-a.radius)*e,a.phi+(b.phi-a.phi)*e,a.theta+d*e).add(ctl.target);
+    if(k===1)fly=null}
+  ctl.target.clamp(lo,hi);ctl.update();if(camera.position.y<.75)camera.position.y=.75;
+  renderer.render(scene,camera)}
+
+const first=OPTS.includes(location.hash.slice(1))?location.hash.slice(1):'passengers';
+const need=['boat','scene',first],total=need.reduce((a,k)=>a+KB[k]*1000,0);
+const prog=()=>$('p').style.width=Math.min(100,100*need.reduce((a,k)=>a+(got[k]||0),0)/total)+'%';
+try{
+  const sky=new THREE.TextureLoader().loadAsync('tex/sky.jpg').then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;scene.background=t;
+    const g=new THREE.PMREMGenerator(renderer);scene.environment=g.fromEquirectangular(t).texture;g.dispose()});
+  await Promise.all([sky,...need.map(k=>load(k,prog))]);await show(first);
+  renderer.setAnimationLoop(frame);$('load').classList.add('off');window.ready=true;
+}catch(e){console.error(e);$('msg').textContent='The model could not load. Check your connection and reload.'}
+// Handle for testing and for anyone extending the page.
+window.viewer={camera,ctl,renderer,view,show};
+</script>
+</body>
+</html>
