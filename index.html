@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Finland boat in 3D</title>
-<meta name="claude:search" content="Interactive 3D viewer of the Finland boat, an open wooden-style boat with a solar canopy and electric outboard. Drag to rotate, pinch or scroll to zoom, and switch between passenger, cargo and cruise layouts. Shown under way with a foaming wake, in a mangrove inlet with a channel leading out to open sea.">
+<meta name="claude:search" content="Interactive 3D viewer of the Finland boat, an open wooden-style boat with a solar canopy and electric outboard. Drag to rotate, pinch or scroll to zoom, and switch between passenger, cargo and cruise layouts. Shown under way with a foaming wake, in a mangrove inlet with a channel to open sea. Tappable dots explain parts of the boat. In English and Swahili.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@700&display=swap">
 <style>
@@ -16,32 +16,76 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 canvas:active{cursor:grabbing}
 button{font:600 15px/1.1 Barlow,system-ui,sans-serif;color:var(--cream);background:none;border:0;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer}
 button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
-.bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#0b3a52eb;border-radius:14px;padding:6px}
-.row{display:flex;gap:4px}.row button{flex:1 1 auto;padding:0 5px;white-space:nowrap}
-#opts button[aria-pressed=true]{background:var(--orange);color:#1d0d04}
-#views{border-top:1px solid #f6efd233;margin-top:6px;padding-top:4px}
-#views button{font-weight:500}
+/* Three kinds of control, each with its own look: a choice (Function), jumps (Views) and switches (Options) */
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:stretch;background:#0b3a52f2;border-radius:16px;padding:8px 6px;max-width:calc(100% - 20px)}
+.grp{padding:0 12px}.grp+.grp{border-left:1px solid #f6efd230}
+.grp>span{display:block;font-size:13px;line-height:1;color:#b9d2dc;margin:2px 2px 6px}
+#bar button{display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 10px}
+#bar svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;background:#05222f;border-radius:10px;padding:3px}
+.seg button{gap:6px;min-height:46px;border-radius:8px}.seg button[aria-pressed=true]{background:var(--orange);color:#1d0d04}
+.seg button[aria-busy]{opacity:.7}
+.views{display:flex;gap:4px}.views button{flex-direction:column;gap:1px;min-height:52px;min-width:56px;font-size:13px;font-weight:500}
+#bar .views circle{fill:var(--orange);stroke:none}.views button[aria-pressed=true]{background:#f6efd22e}
+.tog{display:flex;gap:2px}.tog button{gap:8px;font-weight:500;min-height:52px}
+.tog i{flex:none;position:relative;width:38px;height:22px;border-radius:11px;background:#5d7f8e;transition:background .15s}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.tog [aria-checked=true] i{background:var(--orange)}.tog [aria-checked=true] i::after{transform:translateX(16px)}
+@media(max-width:1170px){#bar{flex-direction:column;width:min(480px,calc(100% - 20px));padding:4px 10px}
+ .grp{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;padding:5px 0}.grp+.grp{border-left:0;border-top:1px solid #f6efd230}.grp>span{margin:0}
+ .seg button,.views button,.tog button{flex:1 1 auto;padding:0 3px;min-width:0}.seg button{min-height:44px}.views button{min-height:46px}.tog button{min-height:48px;flex-direction:column;gap:3px;font-size:13px}.seg button,.views button,.tog button{flex-basis:0}.seg button{flex:1 1 auto}}
+@media(max-width:420px){.seg svg{display:none}}
 @media(hover:hover){button:hover{background:#f6efd222}}
-#load{position:fixed;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#0b3a52;transition:opacity .5s;padding:24px}
+/* Info dots and the box they open */
+.dot{position:fixed;left:0;top:0;display:flex;align-items:center;gap:0;padding:0;min-width:44px;height:44px;margin:-22px 0 0 -22px;color:#fff;text-shadow:0 1px 5px #0b3a52,0 0 2px #0b3a52;will-change:transform}
+.dot::before{content:"";flex:none;width:22px;height:22px;margin:11px 7px 11px 11px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 1px 6px #0b3a5299}
+.dot span{position:absolute;left:41px;white-space:nowrap}.dot.l span{left:auto;right:41px}.dot.n span{visibility:hidden}
+.dot::after{content:"";position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}70%,to{transform:scale(2.1);opacity:0}}
+.dot[hidden]{display:none}.dot:hover{background:none}
+#info{position:fixed;z-index:2;right:10px;top:10px;width:min(400px,42vw);max-height:calc(100% - 120px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fffaf0;color:#14303e;border-radius:14px;box-shadow:0 8px 30px #0b3a5280;animation:rise .3s ease-out}
+#info[hidden]{display:none}
+#info header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#fffaf0;padding:10px 8px 6px 20px}
+#info h2{margin:0;font:700 26px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;outline:none}
+#info header button{width:44px;padding:0;color:#14303e;font-size:28px;line-height:1}
+#info header button:hover{background:#0b3a521a}#info button:focus-visible{outline-color:#0b3a52}
+#body{padding:0 20px 20px}#body p{margin:0 0 12px}#body figure{margin:16px 0 0}
+#body img,#body svg{display:block;width:100%;height:auto;border-radius:8px}#body figcaption{margin-top:6px;font-size:14px;color:#3d5866}
+.range{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #0b3a5226;font-size:14px}.range b{display:block;font-weight:600;margin-bottom:8px;font-size:16px}
+.range div{position:relative;height:26px;margin:2px 0 8px;border-radius:4px;background:#0b3a5214}.range i{display:block;height:100%;border-radius:4px;background:var(--orange)}
+.range .more{position:absolute;top:0;opacity:.45}.range em{position:absolute;top:0;line-height:26px;font-style:normal;font-weight:600;white-space:nowrap}.range em.in{text-align:center;color:#1d0d04}.range small{display:block;font-size:13px;color:#3d5866}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+@media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}}
+#help{position:fixed;top:12px;right:12px;width:44px;padding:0;border-radius:50%;background:#0b3a52eb;color:#fff;font:700 22px/1 Georgia,serif;font-style:italic}
+#body ul{margin:0;padding:0;list-style:none}#body li{padding:9px 0;border-top:1px solid #0b3a5226}#body li:first-child{border:0}#body li b{display:block;font-weight:600}
+#made{position:fixed;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:#fff;color:#333;font-size:12px;text-decoration:none}
+#made:hover{text-decoration:underline}#made:focus-visible{outline:3px solid #fff}#made img{height:34px;width:auto}
+
+#load{z-index:3;position:fixed;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#0b3a52;transition:opacity .5s;padding:24px}
 #load.off{opacity:0;pointer-events:none}
 #load div{width:220px;height:8px;border-radius:4px;background:#f6efd233;overflow:hidden;margin:auto}
 #load i{display:block;height:100%;width:0;background:var(--orange)}
-@media(max-height:420px){#views{display:none}}
-@media(prefers-reduced-motion:reduce){#load{transition:none}}
+@media(max-height:420px){#info{max-height:calc(100% - 20px)}.grp>span{display:none}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}.dot::after,#info{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="c" tabindex="0" aria-label="3D model of the Finland boat. Drag to rotate, pinch or scroll to zoom, or use the arrow, plus and minus keys."></canvas>
-<div class="bar">
-  <div class="row" id="opts" role="group" aria-label="Layout">
-    <button data-o="passengers" aria-pressed="true">Passengers</button>
-    <button data-o="cargo" aria-pressed="false">Cargo</button>
-    <button data-o="tourists" aria-pressed="false">Cruise</button>
-  </div>
-  <div class="row" id="views" role="group" aria-label="View">
-    <button data-v="bow">Bow</button><button data-v="stern">Stern</button><button data-v="side">Side</button><button data-v="above">Above</button><button data-v="aboard">Aboard</button><button id="motion" aria-pressed="false">Pause sea</button>
-  </div>
-</div>
+<nav id="bar" aria-label="Viewer controls">
+  <div class="grp"><span id="gF">Function</span><div class="seg" id="opts" role="group" aria-labelledby="gF">
+    <button data-o="passengers" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3"/><path d="M3 19c0-4 2-6 5.500-6s5.500 2 5.500 6"/><circle cx="16.500" cy="9" r="2.400"/><path d="M16.500 13.500c2.800 0 4.500 1.700 4.500 5"/></svg>Passengers</button>
+    <button data-o="cargo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.500C5.500 10 4 13 4 16c0 3 2 4.500 8 4.500s8-1.500 8-4.500c0-3-1.500-6-5-8.500"/><path d="M8 3.500h8l-1.500 4h-5z"/></svg>Cargo</button>
+    <button data-o="tourists" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 14a5.500 5.500 0 0 1 11 0M12 3.500v2M4.500 7l1.400 1.400M19.500 7l-1.400 1.400"/><path d="M2.500 18c2-1.500 4-1.500 6.300 0s4.300 1.500 6.400 0 4.300-1.500 6.300 0"/></svg>Cruise</button>
+  </div></div>
+  <div class="grp"><span id="gV">Views</span><div class="views" id="views" role="group" aria-labelledby="gV"><button data-v="bow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 14.600 9 10.800 12 8z"/><circle cx="12" cy="3.600" r="2.200"/></svg>Bow</button><button data-v="stern" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 9.600 9 5.800 12 3z"/><circle cx="12" cy="20" r="2.200"/></svg>Stern</button><button data-v="side" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4.500c3 3 3.700 7.500 3.400 15H6.100c-.3-7.500.4-12 3.400-15z"/><circle cx="19" cy="12" r="2.200"/></svg>Side</button><button data-v="above" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.400 3.800 5.200 9 4.800 18H7.200C6.800 12 7.600 6.800 12 3z"/><circle cx="12" cy="13.500" r="2.200"/></svg>Above</button><button data-v="aboard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18l-2.500 6.500h-13z"/><path d="M12 13V9.500"/><circle cx="12" cy="6" r="2.200"/></svg>Aboard</button></div></div>
+  <div class="grp"><span id="gO">Options</span><div class="tog" role="group" aria-labelledby="gO">
+    <button id="motion" role="switch" aria-checked="true"><i></i>Moving sea</button><button id="dotsBtn" role="switch" aria-checked="true"><i></i>Info dots</button><button id="langBtn" role="switch" aria-checked="false" lang="sw"><i></i>Kiswahili</button>
+  </div></div>
+</nav>
+<button id="help" aria-label="How to use this page" aria-haspopup="dialog">i</button>
+<a id="made" href="https://www.rhino3d.com/" target="_blank" rel="noopener">Modelled in <img src="info/rhino-logo.png" width="328" height="127" alt="Rhinoceros"></a>
+<div id="dots"></div>
+<section id="info" role="dialog" aria-labelledby="infoT" hidden><header><h2 id="infoT" tabindex="-1"></h2><button id="infoX" aria-label="Close">×</button></header><div id="body"></div></section>
 <div id="load" role="status"><span id="msg">Loading the boat…</span><div><i id="p"></i></div></div>
 
 <!-- three.js r170 with OrbitControls and GLTFLoader, kept beside this page so nothing else has to load -->
@@ -178,19 +222,152 @@ async function show(o){
 
 // Camera views. Distances grow on narrow screens so the whole boat fits.
 const V={bow:[[9.2,3.1,7.4],[.2,1.05,0]],stern:[[-12.2,3.5,-3.9],[.6,1.15,.25]],side:[[.3,2,11.8],[.3,1.1,0]],aboard:[[3.1,2.25,.45],[-1.6,.95,0]]};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+// Info dots. To add one, copy an entry.
+//   at:   where the dot sits (metres: forward of midships, up, to starboard)
+//   from: where the camera moves to, looking at `look`
+//   html: what the box shows: text, pictures (kept in the info folder) or inline SVG diagrams
+const INFO=[
+ {id:'engine',label:'Engine',title:'Electric engine',at:[-4.2,1.14,0],from:[-7.3,2,2.7],look:[-4,.75,0],html:`
+  <p>This boat is designed around an electric outboard. It is almost silent, gives off no exhaust fumes and needs no petrol.</p>
+  <p>We have tested the ePropulsion Navy 6 on several boats.</p>
+  <p>We are also testing other options, including drop-in electric motors that convert a conventional petrol outboard.</p>
+  <figure><img src="info/electric-outboard.jpg" width="1000" height="667" alt="Six people in orange lifejackets on a small painted boat under way, seen from astern, with an electric outboard on the transom."><figcaption>Testing an electric outboard on the water</figcaption></figure>`},
+ {id:'solar',label:'Solar panels',title:'Solar canopy',at:[-1.43,2.52,0],from:[-7.4,5.6,4.4],look:[-1.5,2.1,0],html:`
+  <p>The canopy gives shade and helps charge the batteries. It carries four flexible solar panels of 580 W each, about 2.3 kW in total.</p>
+  <p>Flexible panels are light, at about 7 kg each, and bend to fit the curved roof.</p>
+  <p>The batteries get their main charge from the solar panels on our barge. The panels on the boat top them up through the day, so it can go further.</p>
+  <figure><img src="info/solar-canopy.jpg" width="1200" height="675" alt="A wooden boat loaded with sacks, with flexible solar panels bent over its curved canopy."><figcaption>Flexible panels on the curved canopy of another boat</figcaption></figure>
+  <div class="range" role="img" aria-label="Estimated range on one charged battery bank, depending on speed: 25 to 55 km without the canopy panels, 35 to 75 km with them.">
+   <b>Estimated range on one battery bank</b>
+   <span>Without canopy panels</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">25 to 55 km</em></div>
+   <span>With canopy panels</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">35 to 75 km</em></div>
+   <small>Bars run from 0 to 80 km. Worked out from engine trials on another boat; slower is further.</small></div>`},
+ {id:'hull',label:'Hull',title:'Recycled plastic hull',at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
+  <p>The hull is built from planks of recycled plastic instead of timber. We estimate it holds about 1.5 tonnes of plastic.</p>
+  <p>The 8.5 m design is adapted from a standard fishing boat published by the FAO, the UN's food and agriculture agency. Plastic bends far more than wood, so it needs more frames, set closer together.</p>
+  <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p>
+  <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Dark recycled plastic planks fixed across the bottom of an upturned boat hull in a workshop."><figcaption>This hull upside down in the workshop, with its bottom planks going on</figcaption></figure>`},
+ {id:'batteries',label:'Batteries',title:'Batteries',xray:1,at:[-1.9,.8,-.35],from:[-5.3,3.1,3.3],look:[-2.4,.45,0],html:`
+  <p>Two banks of lithium batteries sit inside the seats, low in the boat to help keep it steady. The boat is see-through here so you can find them.</p>
+  <p>Each bank is four 12 V batteries joined to make 48 V, and stores about 10 kWh.</p>
+  <p>They are lithium iron phosphate, which stays more stable when hot than other lithium types. They weigh about a third as much as lead-acid batteries and last for many more charges.</p>
+  <p>Electronics inside each battery protect it from overcharging, running flat and overheating.</p>
+  <figure><img src="info/batteries.jpg" width="1200" height="800" alt="Black 12 volt lithium batteries joined by thick orange cables on a boat."><figcaption>Lithium batteries on trial in our electric taxi boat</figcaption></figure>`},
+ {id:'charging',label:'Charging',title:'Charging',xray:1,at:[-2.45,.9,.6],from:[-4.6,2.5,3.7],look:[-2.4,.5,.2],html:`
+  <p>There are three ways to charge the boat:</p>
+  <ul><li><b>Solar barge</b>The main charge, while the boat is moored. The barge has three panels and is planned to grow to six.</li>
+  <li><b>Canopy panels</b>A top-up through the day, even on the move.</li>
+  <li><b>Mains charger</b>The backup. It fills one battery bank in about six hours.</li></ul>
+  <p>A charge controller in the locker beside the seats manages the solar power, and a monitor shows the battery level on a phone.</p>
+  <figure><img src="info/solar-barge.jpg" width="1200" height="900" alt="A person wiring a control box under three solar panels on a floating barge beside a beach."><figcaption>Wiring the solar barge</figcaption></figure>
+  <div class="range" role="img" aria-label="Share of one battery bank charged in a day: 60 to 90 percent from the solar barge, about 40 percent from the canopy panels."><b>Share of one battery bank filled in a day</b>
+   <span>Solar barge, three panels (measured)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 to 90%</em></div>
+   <span>Canopy panels (estimated)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">about 40%</em></div>
+   <small>The paler part depends on the weather.</small></div>`},
+];
+const HELP={id:'help',title:'How to use',el:$('help'),html:`<ul>
+  <li><b>Look around</b>Drag with one finger, or with the mouse.</li>
+  <li><b>Zoom</b>Pinch with two fingers, or scroll.</li>
+  <li><b>Move sideways</b>Drag with two fingers, or with the right mouse button.</li>
+  <li><b>Learn about a part</b>Tap an orange dot on the boat. Zoom in if a dot has no name beside it.</li>
+  <li><b>Function</b>See the boat set up for passengers, cargo or a cruise.</li>
+  <li><b>Views</b>Jump to the bow, stern, side, above or aboard.</li>
+  <li><b>Options</b>Turn the moving sea and the info dots on or off, or change the language.</li></ul>`};
+let open=null,dotsOn=true,shift={x:0,y:0};
+const SW={
+ engine:{label:'Injini',title:'Injini ya umeme',html:`<p>Boti hii imeundwa kutumia injini ya umeme ya kufungwa nyuma. Karibu haina kelele kabisa, haitoi moshi na haihitaji petroli.</p>
+  <p>Tumejaribu injini ya ePropulsion Navy 6 kwenye boti kadhaa.</p>
+  <p>Pia tunajaribu njia nyingine, zikiwemo mota za umeme zinazowekwa kwenye injini za kawaida za petroli ili kuzigeuza ziwe za umeme.</p>
+  <figure><img src="info/electric-outboard.jpg" width="1000" height="667" alt="Watu sita waliovaa maboya ya rangi ya machungwa kwenye boti ndogo yenye injini ya umeme nyuma."><figcaption>Kujaribu injini ya umeme majini</figcaption></figure>`},
+ solar:{label:'Paneli za sola',title:'Paa la sola',html:`<p>Paa hili hutoa kivuli na kusaidia kuchaji betri. Lina paneli nne za sola zinazopinda, kila moja ya wati 580, jumla takriban kilowati 2.3.</p>
+  <p>Paneli zinazopinda ni nyepesi, takriban kilo 7 kila moja, na hufuata umbo la paa.</p>
+  <p>Betri hupata chaji kuu kutoka kwa paneli za sola zilizo kwenye tishari letu. Paneli za kwenye boti huziongezea chaji mchana kutwa, hivyo boti inaweza kwenda mbali zaidi.</p>
+  <figure><img src="info/solar-canopy.jpg" width="1200" height="675" alt="Boti ya mbao iliyobeba magunia, yenye paneli za sola zilizopindwa juu ya paa."><figcaption>Paneli zinazopinda kwenye paa la boti nyingine</figcaption></figure>
+  <div class="range" role="img" aria-label="Makadirio ya umbali kwa seti moja ya betri: km 25 hadi 55 bila paneli za paa, km 35 hadi 75 zikiwepo."><b>Makadirio ya umbali kwa seti moja ya betri</b>
+   <span>Bila paneli za paa</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">km 25 hadi 55</em></div>
+   <span>Pamoja na paneli za paa</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">km 35 hadi 75</em></div>
+   <small>Kipimo ni km 0 hadi 80. Makadirio yametokana na majaribio ya injini kwenye boti nyingine; ukienda polepole unafika mbali zaidi.</small></div>`},
+ hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa mbao za plastiki iliyorejelezwa badala ya mbao za miti. Tunakadiria kuwa ina takriban tani 1.5 za plastiki.</p>
+  <p>Muundo huu wa mita 8.5 umetokana na boti ya kawaida ya uvuvi iliyochapishwa na FAO, Shirika la Chakula na Kilimo la Umoja wa Mataifa. Plastiki hupinda zaidi sana kuliko mbao za miti, kwa hiyo inahitaji mataruma mengi zaidi yaliyokaribiana.</p>
+  <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p>
+  <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Mbao nyeusi za plastiki iliyorejelezwa zikiwa zimefungwa chini ya bodi ya boti iliyopinduliwa."><figcaption>Bodi hii ikiwa imepinduliwa karakanani, mbao za chini zikiwekwa</figcaption></figure>`},
+ batteries:{label:'Betri',title:'Betri',html:`<p>Seti mbili za betri za lithiamu zimewekwa ndani ya viti, chini kwenye boti ili kusaidia boti itulie. Hapa boti inaonyeshwa kama kioo ili uweze kuziona.</p>
+  <p>Kila seti ina betri nne za volti 12 zilizounganishwa kutoa volti 48, na huhifadhi takriban kWh 10.</p>
+  <p>Ni za aina ya lithiamu chuma fosfati, ambayo ni thabiti zaidi kwenye joto kuliko aina nyingine za lithiamu. Uzito wake ni takriban theluthi moja ya betri za asidi na risasi, na zinaweza kuchajiwa mara nyingi zaidi.</p>
+  <p>Vifaa vya elektroniki ndani ya kila betri huilinda isichajiwe kupita kiasi, isiishe kabisa na isipate joto kupita kiasi.</p>
+  <figure><img src="info/batteries.jpg" width="1200" height="800" alt="Betri nyeusi za lithiamu za volti 12 zilizounganishwa kwa nyaya nene za rangi ya machungwa kwenye boti."><figcaption>Betri za lithiamu zikijaribiwa kwenye boti yetu ya teksi ya umeme</figcaption></figure>`},
+ charging:{label:'Kuchaji',title:'Kuchaji',html:`<p>Kuna njia tatu za kuchaji boti:</p>
+  <ul><li><b>Tishari la sola</b>Chaji kuu, boti ikiwa imefungwa. Tishari lina paneli tatu na imepangwa ziongezwe hadi sita.</li>
+  <li><b>Paneli za paa</b>Huongeza chaji mchana kutwa, hata safarini.</li>
+  <li><b>Chaja ya umeme wa gridi</b>Ya akiba. Hujaza seti moja ya betri kwa takriban saa sita.</li></ul>
+  <p>Kidhibiti chaji kilicho kwenye sanduku kando ya viti husimamia umeme wa sola, na kifaa cha kupimia huonyesha kiwango cha betri kwenye simu.</p>
+  <figure><img src="info/solar-barge.jpg" width="1200" height="900" alt="Mtu akiunganisha nyaya chini ya paneli tatu za sola kwenye tishari kando ya ufuo."><figcaption>Kuunganisha nyaya za tishari la sola</figcaption></figure>
+  <div class="range" role="img" aria-label="Sehemu ya seti moja ya betri inayojazwa kwa siku: asilimia 60 hadi 90 kutoka tishari la sola, takriban asilimia 40 kutoka paneli za paa."><b>Sehemu ya seti moja ya betri inayojazwa kwa siku</b>
+   <span>Tishari la sola, paneli tatu (imepimwa)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 hadi 90%</em></div>
+   <span>Paneli za paa (makadirio)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">takriban 40%</em></div>
+   <small>Sehemu iliyofifia inategemea hali ya hewa.</small></div>`},
+ help:{title:'Jinsi ya kutumia',html:`<ul>
+  <li><b>Tazama pande zote</b>Buruta kwa kidole kimoja, au kwa kipanya.</li>
+  <li><b>Kuza au punguza</b>Bana au tanua kwa vidole viwili, au zungusha gurudumu la kipanya.</li>
+  <li><b>Sogeza kando</b>Buruta kwa vidole viwili, au kwa kitufe cha kulia cha kipanya.</li>
+  <li><b>Jifunze kuhusu sehemu</b>Gusa kitone cha rangi ya machungwa kwenye boti. Ikiwa kitone hakina jina, kuza picha.</li>
+  <li><b>Matumizi</b>Ona boti ikiwa tayari kwa abiria, mizigo au matembezi.</li>
+  <li><b>Mitazamo</b>Nenda moja kwa moja kwenye omo, tezi, ubavu, juu au ndani.</li>
+  <li><b>Chaguo</b>Washa au zima mawimbi na vitone, au badilisha lugha.</li></ul>`}};
+// Menu words: English, Swahili
+const WORDS={gF:['Function','Matumizi'],gV:['Views','Mitazamo'],gO:['Options','Chaguo'],passengers:['Passengers','Abiria'],cargo:['Cargo','Mizigo'],tourists:['Cruise','Matembezi'],
+ bow:['Bow','Omo'],stern:['Stern','Tezi'],side:['Side','Ubavu'],above:['Above','Juu'],aboard:['Aboard','Ndani'],motion:['Moving sea','Mawimbi'],dotsBtn:['Info dots','Vitone']};
+let lang='en';
+const said=d=>lang==='sw'?SW[d.id]:d;
+function setLang(l){lang=l;const n=l==='sw'?1:0;document.documentElement.lang=l;$('langBtn').setAttribute('aria-checked',!!n);
+  for(const k in WORDS)($(k)||document.querySelector(`[data-o="${k}"],[data-v="${k}"]`)).lastChild.data=WORDS[k][n];
+  $('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
+  for(const d of INFO){const t=said(d);d.lab.textContent=t.label;d.w=undefined;d.el.setAttribute('aria-label',t.label+(n?': maelezo zaidi':': more information'))}
+  if(open)fill(open);try{localStorage.setItem('boat-lang',l)}catch{}}
+function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=t.html}
+const spot=new THREE.Vector3(),Zaxis=new THREE.Vector3(0,0,1);let barH=0;
+for(const d of INFO){const b=d.el=document.createElement('button');b.className='dot';b.id='dot-'+d.id;b.append(d.lab=document.createElement('span'));d.lab.textContent=d.label;b.setAttribute('aria-label',d.label+': more information');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openInfo(d);$('dots').append(b)}
+// See-through boat, to show what is hidden in the seats
+const SOLID=/battery|label blue|cable|victron|Fitout - red/;
+async function xray(on){const b=await groups.boat;b?.traverse(o=>{if(!o.isMesh||SOLID.test(o.material.name))return;const m=o.material;m.transparent=on;m.opacity=on?.09:1;m.depthWrite=!on;o.castShadow=!on;m.needsUpdate=true});
+  for(const k of OPTS)if(groups[k])(await groups[k]).traverse(o=>{if(o.isMesh&&o.material!==sea)o.visible=!on});renderer.shadowMap.needsUpdate=true}
+function openInfo(d){if(!!d.xray!==!!open?.xray)xray(!!d.xray);open=d;fill(d);$('info').hidden=false;$('info').scrollTop=0;$('infoT').focus({preventScroll:true});
+  if(d.from)mark();if(d.from)flyTo(new THREE.Vector3(...d.from),new THREE.Vector3(...d.look))}
+function closeInfo(){if(!open)return;const d=open;if(d.xray)xray(false);open=null;$('info').hidden=true;if(d===HELP||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
+$('langBtn').onclick=()=>{setLang(lang==='sw'?'en':'sw');try{history.replaceState(null,'','#'+want+(lang==='sw'?'-sw':''))}catch{}};
+{let l=/(^#|-)sw$/.test(location.hash)?'sw':'';try{l||=localStorage.getItem('boat-lang')}catch{}if(l==='sw')setLang('sw')}
+$('infoX').onclick=closeInfo;
+$('dotsBtn').onclick=()=>{dotsOn=!dotsOn;$('dotsBtn').setAttribute('aria-checked',dotsOn)};$('help').onclick=()=>open===HELP?closeInfo():openInfo(HELP);addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+// Slide the picture clear of whatever covers it: the button bar, or an open box.
+function frameShift(now){const w=innerWidth,h=innerHeight,sheet=w<=700&&h>w;let x=0,y=Math.min(barH*.48,h*.13);
+  if(open){if(sheet)y=h*.27;else x=$('info').offsetWidth/2}
+  const k=now||still.matches?1:.12;shift.x+=(x-shift.x)*k;shift.y+=(y-shift.y)*k;
+  camera.setViewOffset(w,h,Math.round(shift.x),Math.round(shift.y),w,h)}
+function placeDots(){const w=innerWidth,h=innerHeight-barH,L=[];
+  for(const d of INFO){spot.set(...d.at).applyAxisAngle(Zaxis,TILT[current]||0).project(camera);d.x=(spot.x+1)/2*w;d.y=(1-spot.y)/2*innerHeight;
+    const show=dotsOn&&!open&&spot.z<1&&d.x>8&&d.x<w-8&&d.y>8&&d.y<h;d.el.hidden=!show;if(show){L.push(d);d.w??=d.lab.offsetWidth||80}}
+  // nudge dots apart so each can be tapped
+  for(let n=0;n<8;n++)for(let i=0;i<L.length;i++)for(let j=0;j<i;j++){const a=L[i],b=L[j];let dx=a.x-b.x,dy=a.y-b.y,q=Math.hypot(dx,dy);if(q<34){if(q<1){dx=1;dy=0;q=1}const k=(34-q)/2/q;a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k}}
+  // put each name on the side with room, or leave it off until the visitor zooms in
+  const box=L.map(d=>[d.x-15,d.y-15,d.x+15,d.y+15]),hit=(p,i)=>p[0]<4||p[2]>w-4||box.some((o,n)=>n!==i&&p[0]<o[2]&&p[2]>o[0]&&p[1]<o[3]&&p[3]>o[1]);
+  L.forEach((d,i)=>{const rt=[d.x+15,d.y-10,d.x+21+d.w,d.y+10],lf=[d.x-21-d.w,d.y-10,d.x-15,d.y+10],c=!hit(rt,i)?'':!hit(lf,i)?'l':'n';
+    if(c!=='n')box.push(c?lf:rt);d.el.className='dot '+c;d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`})}
 let fly=null;
 function view(n,now){const tall=camera.aspect<1,[p,t]=(n==='above'?(tall?[[-3.2,15.5,.01],[-.6,.5,0]]:[[-.6,15,2.6],[-.6,.5,0]]):V[n]).map(a=>new THREE.Vector3(...a));
   if(n!=='aboard'&&n!=='above'){const f=Math.min(n==='side'?1.95:1.4,Math.max(1,1.45/camera.aspect));p.sub(t).multiplyScalar(f).add(t)}
-  p.y=Math.max(p.y,.9);
+  p.y=Math.max(p.y,.9);flyTo(p,t,now)}
+function flyTo(p,t,now){
   if(now||still.matches){camera.position.copy(p);ctl.target.copy(t);ctl.update();fly=null}
   else fly={p0:camera.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
-const still=matchMedia('(prefers-reduced-motion:reduce)');let paused=still.matches;
-function label(){$('motion').textContent=paused?'Play sea':'Pause sea';$('motion').setAttribute('aria-pressed',paused)}label();
+let paused=still.matches;
+function label(){$('motion').setAttribute('aria-checked',!paused)}label();
 ctl.addEventListener('start',()=>fly=null);
 $('motion').onclick=()=>{paused=!paused;label()};
-$('views').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)view(v)});
-$('opts').addEventListener('click',e=>{const o=e.target.dataset.o;if(o){show(o).catch(()=>{});try{history.replaceState(null,'','#'+o)}catch{}}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(OPTS.includes(h))show(h).catch(()=>{})});
+const mark=v=>{for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v)};mark('bow');ctl.addEventListener('start',()=>mark());
+$('views').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){closeInfo();view(v);mark(v)}});
+$('opts').addEventListener('click',e=>{const o=e.target.closest('button')?.dataset.o;if(o){if(open?.xray)closeInfo();show(o).catch(()=>{});try{history.replaceState(null,'','#'+o+(lang==='sw'?'-sw':''))}catch{}}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-')[0];if(OPTS.includes(h))show(h).catch(()=>{})});
 canvas.addEventListener('keydown',e=>{const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(ctl.target)),k=e.key;
   if(k==='ArrowLeft')s.theta-=.12;else if(k==='ArrowRight')s.theta+=.12;else if(k==='ArrowUp')s.phi-=.08;else if(k==='ArrowDown')s.phi+=.08;
   else if(k==='+'||k==='=')s.radius*=.9;else if(k==='-')s.radius*=1.1;else return;
@@ -199,9 +376,8 @@ canvas.addEventListener('keydown',e=>{const s=new THREE.Spherical().setFromVecto
 const lo=new THREE.Vector3(-4,.5,-1.2),hi=new THREE.Vector3(4.6,2.2,1.2);
 
 function size(){const w=innerWidth,h=innerHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?48:38;
-  // Lift the picture clear of the buttons.
-  camera.setViewOffset(w,h,0,Math.min(50,h*.05),w,h);camera.updateProjectionMatrix()}
-addEventListener('resize',size);size();view('bow',true);
+  frameShift(true);camera.updateProjectionMatrix()}
+new ResizeObserver(()=>{barH=$('bar').offsetHeight+10}).observe($('bar'));barH=$('bar').offsetHeight+10;addEventListener('resize',size);size();view('bow',true);
 let last=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   if(!paused)time.value=(time.value+dt)%3320;
@@ -212,9 +388,9 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     camera.position.setFromSphericalCoords(a.radius+(b.radius-a.radius)*e,a.phi+(b.phi-a.phi)*e,a.theta+d*e).add(ctl.target);
     if(k===1)fly=null}
   ctl.target.clamp(lo,hi);ctl.update();if(camera.position.y<.75)camera.position.y=.75;
-  renderer.render(scene,camera)}
+  frameShift();renderer.render(scene,camera);placeDots()}
 
-const first=OPTS.includes(location.hash.slice(1))?location.hash.slice(1):'passengers';
+const first=OPTS.find(o=>o===location.hash.slice(1).split('-')[0])||'passengers';
 const need=['boat','scene',first],total=need.reduce((a,k)=>a+KB[k]*1000,0);
 const prog=()=>$('p').style.width=Math.min(100,100*need.reduce((a,k)=>a+(got[k]||0),0)/total)+'%';
 try{
