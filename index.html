@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Finland boat in 3D</title>
-<meta name="claude:search" content="Interactive 3D viewer of the Finland boat, an open wooden-style boat with a solar canopy and electric outboard. Drag to rotate, pinch or scroll to zoom, and switch between passenger, cargo and cruise layouts. Shown under way with a foaming wake, in a mangrove inlet with a channel to open sea. Tappable dots explain parts of the boat. In English and Swahili.">
+<title>Bahari One: Lamu's solar-electric boat built from recycled plastic</title>
+<meta name="claude:search" content="Interactive 3D page about Bahari One, Lamu's solar-electric boat built from recycled plastic. Drag to rotate, zoom, take a guided tour, and switch between passenger, cargo and cruise layouts. Tappable dots open text, photos and videos about the hull, solar canopy, batteries and motor. Has a technical specification sheet and a Get involved box with contacts. In English and Swahili.">
+<meta name="description" content="Explore Bahari One in 3D: an 8.5 m electric boat built in Lamu, Kenya, from about 1.5 tonnes of recycled plastic, for a youth-led cooperative.">
+<!-- Link preview. og:image must be a full address (https://...) for WhatsApp, LinkedIn and Facebook to show the picture. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bahari One: Lamu's solar-electric boat built from recycled plastic">
+<meta property="og:description" content="Explore Bahari One in 3D: an 8.5 m electric boat built in Lamu, Kenya, from about 1.5 tonnes of recycled plastic, for a youth-led cooperative.">
+<meta property="og:image" content="info/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bahari One under way with its solar canopy, off a mangrove shore.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@700&display=swap">
 <style>
@@ -66,6 +75,25 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 @media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}#info:has(video){max-height:90%}#info:has(.gal){max-height:72%}}
 #ff{position:fixed;left:50%;top:10px;width:76px;height:76px;margin-left:-38px;padding:3px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0b3a5266}#ff:hover{background:#fff;box-shadow:0 2px 14px #0b3a52b3}#ff img{display:block;width:100%;height:100%;border-radius:50%}
 @media(max-width:700px){#ff{width:62px;height:62px;margin-left:-31px}#made#made{font-size:0;gap:0;padding:4px 6px}#made#made img{height:28px}}
+/* Name under the logo, with the tour and Get involved buttons either side of it */
+#name{position:fixed;left:50%;top:90px;transform:translateX(-50%);text-align:center;pointer-events:none;color:#fff;text-shadow:0 1px 6px #0b3a52,0 0 2px #0b3a52;white-space:nowrap}
+#name h1{margin:0;font:700 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}#name p{margin:2px 0 0;font-size:15px;font-weight:600}
+#tour,#join{position:fixed;top:26px;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 1px 8px #0b3a5266}
+#tour{right:calc(50% + 52px);background:#0b3a52;color:#fff}#tour:hover{background:#14506f}#tour svg{width:14px;height:14px;fill:currentColor}
+#join{left:calc(50% + 52px);background:var(--orange);color:#1d0d04}#join:hover{background:#ff8048}
+@media(max-width:700px){#name{top:76px}#name h1{font-size:20px}#name p{display:none}#tour,#join{top:70px;padding:0 11px;font-size:14px}#tour{left:12px;right:auto}#join{right:12px;left:auto}}
+@media(max-height:420px){#name{display:none}#tour,#join{top:12px;left:auto;right:auto}#tour{right:calc(50% + 34px)}#join{left:calc(50% + 34px)}}
+@media(max-height:860px){#name p{display:none}}
+body:has(#info:not([hidden])) :is(#name,#tour,#join){visibility:hidden}
+/* Guided tour: everything else steps aside for one caption */
+#cap{position:fixed;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));padding:16px 18px 12px;border-radius:16px;background:#0b3a52f5;color:#fff}
+#cap[hidden]{display:none}#cap p{margin:0 0 10px;font:700 24px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;min-height:58px}
+#cap div{display:flex;align-items:center;gap:6px}#cap i{flex:1;height:4px;border-radius:2px;background:#ffffff40}#cap i.on{background:var(--orange)}#cap button{margin-left:4px}#cap button+button{margin-left:0}
+.touring #bar,.touring #dots,.touring #tour,.touring #join,.touring #help,.touring #made,.touring #name{visibility:hidden}.touring #dots{display:none}
+.who{padding:12px 0;border-top:1px solid #0b3a5226}.who:first-of-type{border:0;padding-top:0}.who h3{margin:0;font-size:18px;font-weight:600}.who p{margin:0!important}
+#body .btn{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 16px;border:0;border-radius:8px;background:#0b3a52;color:#fff;font:600 15px/1.1 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}#body .btn:hover{background:#14506f}
+#body .btn.alt{background:none;color:#0b3a52;box-shadow:inset 0 0 0 2px #0b3a52}#body .btn.alt:hover{background:#0b3a5214}
+#info:has(.sheet){width:min(920px,calc(100% - 20px))}#info:has(.sheet){max-height:94%}#body .sheet{overflow:auto}#body .sheet img{width:max(100%,820px);max-width:none}
 #help{position:fixed;top:12px;right:12px;width:44px;padding:0;border-radius:50%;background:#0b3a52eb;color:#fff;font:700 22px/1 Georgia,serif;font-style:italic}
 #body ul{margin:0;padding:0;list-style:none}#body li{padding:9px 0;border-top:1px solid #0b3a5226}#body li:first-child{border:0}#body li b{display:block;font-weight:600}
 #made{position:fixed;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:#fff;color:#333;font-size:12px;text-decoration:none}
@@ -80,7 +108,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="3D model of the Finland boat. Drag to rotate, pinch or scroll to zoom, or use the arrow, plus and minus keys."></canvas>
+<canvas id="c" tabindex="0" aria-label="3D model of Bahari One, a solar-electric boat. Drag to rotate, pinch or scroll to zoom, or use the arrow, plus and minus keys."></canvas>
 <nav id="bar" aria-label="Viewer controls">
   <div class="grp"><span id="gF">Function</span><div class="seg" id="opts" role="group" aria-labelledby="gF">
     <button data-o="passengers" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="8" r="3"/><path d="M3 19c0-4 2-6 5.500-6s5.500 2 5.500 6"/><circle cx="16.500" cy="9" r="2.400"/><path d="M16.500 13.500c2.800 0 4.500 1.700 4.500 5"/></svg>Passengers</button>
@@ -93,6 +121,10 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
   </div></div>
 </nav>
 <button id="ff" aria-label="About The Flipflopi Project" aria-haspopup="dialog"><img src="info/flipflopi-logo.png" width="288" height="288" alt=""></button>
+<div id="name"><h1>Bahari One</h1><p>Lamu's solar-electric boat built from recycled plastic</p></div>
+<button id="tour"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>Tour</button>
+<button id="join" aria-haspopup="dialog">Get involved</button>
+<section id="cap" aria-label="Guided tour" hidden><p aria-live="polite"></p><div></div></section>
 <button id="help" aria-label="How to use this page" aria-haspopup="dialog">i</button>
 <a id="made" href="https://www.rhino3d.com/" target="_blank" rel="noopener">Modelled in <img src="info/rhino-logo.png" width="328" height="127" alt="Rhinoceros"></a>
 <div id="dots"></div>
@@ -225,6 +257,25 @@ function propeller(root){root.updateMatrixWorld(true);let pivot=null;
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));
     q.setIndex(keep);pivot=new THREE.Mesh(g,o.material);pivot.name='Propeller';pivot.userData={...o.userData};pivot.receiveShadow=true;pivot.position.copy(at)});
   if(pivot)root.add(pivot);return pivot}
+// The floor and seats are part of the hull meshes. Find those loose pieces by position, so the tour can lift them out and show the frames.
+// Heights and lengths are in metres, as for the dots: update them if the floor or seats move in Rhino.
+// In the tour they then drop back in: the floor first, then the seats from aft to forward. ms is the time since the hull was shown bare.
+const seats=[],DROP=900,STAGE=[4400,6300,6900,7500,8100,8700];let build=null;
+function seatsAt(ms){for(const m of seats){const k=Math.min(1,(ms-STAGE[m.userData.stage])/DROP),on=k>=0,y=m.userData.y+(still.matches?0:1.3*(1-Math.max(0,k))**3);
+  const cast=k===1;   // no shadow until it lands
+  if(m.castShadow!==cast){m.castShadow=cast;renderer.shadowMap.needsUpdate=true}m.visible=on;m.position.y=y}}
+const stageOf=b=>b.max.y<.37?0:b.max.x<-2.7?1:b.max.x<-1.6?2:b.min.x<.04?3:b.max.x<.6?4:5;
+const isSeat=b=>b.min.y>.335&&b.max.y<.37||b.min.y>.355&&b.max.y<.765&&Math.max(-b.min.z,b.max.z)<1.005&&(b.min.x>-3.27&&b.max.x<.6||b.min.x>2.36&&b.max.x<2.68);
+function splitSeats(root){const L=[];root.traverse(o=>{if(o.isMesh&&o.userData.part==='hull')L.push(o)});
+  for(const o of L){const q=o.geometry,P=q.attributes.position,n=P.count,v=new THREE.Vector3(),at={},up=[],pos=[];
+    for(let i=0;i<n;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);pos.push(v.clone());up.push(at[[v.x,v.y,v.z].map(a=>Math.round(a*2000))]??=i)}
+    const f=i=>{while(up[i]!==i)i=up[i]=up[up[i]];return i},I=q.index.array,box={};
+    for(let i=0;i<I.length;i+=3){const a=f(I[i]);up[f(I[i+1])]=a;up[f(I[i+2])]=a}
+    for(const i of I)(box[f(i)]??=new THREE.Box3()).expandByPoint(pos[i]);
+    const keep=[],sets={};for(let i=0;i<I.length;i+=3){const b=box[f(I[i])];(isSeat(b)?sets[stageOf(b)]??=[]:keep).push(I[i],I[i+1],I[i+2])}
+    q.setIndex(keep);
+    for(const s in sets){const g=new THREE.BufferGeometry();for(const k in q.attributes)g.setAttribute(k,q.attributes[k]);g.setIndex(sets[s]);
+    const m=new THREE.Mesh(g,o.material);m.position.copy(o.position);m.quaternion.copy(o.quaternion);m.scale.copy(o.scale);m.userData={...o.userData,stage:+s,y:o.position.y};m.castShadow=m.receiveShadow=true;o.parent.add(m);seats.push(m)}}}
 // Fetch a model file, counting bytes for the progress bar. A .json file holds the same GLB as base64 text.
 async function read(name,onp){
   const r=await fetch(`${name}.${EXT}`);if(!r.ok)throw Error(name+' '+r.status);
@@ -238,7 +289,7 @@ function load(name,onp){return groups[name]??=read(name,onp).then(buf=>gl.parseA
     if(m.map)m.map.anisotropy=8;
     if(name==='scene'){m.map.wrapT=THREE.ClampToEdgeWrapping;m.map.needsUpdate=true;o.material=new THREE.MeshBasicMaterial({map:m.map,alphaTest:n.includes('sand')?0:.4,side:THREE.DoubleSide});return}
     o.castShadow=o.receiveShadow=true;m.envMapIntensity=.18});
-  if(name==='boat')prop=propeller(g.scene);
+  if(name==='boat'){prop=propeller(g.scene);splitSeats(g.scene)}
   scene.add(g.scene);g.scene.visible=name==='boat'||name==='scene';return g.scene}).catch(e=>{delete groups[name];throw e})}
 
 let current='',want='';
@@ -295,7 +346,7 @@ const INFO=[
    sw:{alt:'Fundi akipiga magoti kando ya omo ya boti inayojengwa ndani ya karakana ya makuti.',cap:'Kuchonga na kufunga mbao kwenye omo'}}],bare:1,at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
   <p>The hull is built from about 1.5 tonnes of recycled plastic planks and beams instead of timber.</p>
   <p>The 8.5 m design is adapted from a standard fishing boat published by the FAO, the UN's food and agriculture agency. Plastic bends far more than wood, so it needs more frames, set closer together.</p>
-  <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p>`},
+  <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p><!--spec-->`},
  {id:'batteries',label:'Batteries',title:'Batteries',xray:1,at:[-1.9,.8,-.35],from:[-5.3,3.1,3.3],look:[-2.4,.45,0],html:`
   <p>Two banks of lithium batteries sit inside the seats, low in the boat to keep them protected and help keep the boat stable.</p>
   <p>Each bank is four 12 V batteries joined to make 48 V, and stores about 10 kWh.</p>
@@ -329,6 +380,7 @@ const INFO=[
  {id:'launching',video:'info/launching.mp4',poster:'info/launching.jpg',label:'Launching',title:'Launching',insta:'DgHL75JuoUA',html:'<p>Launch day, from the workshop to the water.</p>',at:[3.05,.85,.72],from:[9.6,2.9,5.2],look:[3,1,0]},
 ];
 const HELP={id:'help',title:'How to use',el:$('help'),html:`<ul>
+  <li><b>Tour</b>A short guided look around the boat. Touch the picture to stop it.</li>
   <li><b>Look around</b>Drag with one finger, or with the mouse. Keep dragging up to see under the hull.</li>
   <li><b>Zoom</b>Pinch with two fingers, or scroll.</li>
   <li><b>Move sideways</b>Drag with two fingers, or with the right mouse button.</li>
@@ -365,6 +417,11 @@ function startGallery(){const g=$('body').querySelector('.gal');if(!g)return;con
 const ABOUT={id:'flipflopi',title:'The Flipflopi Project',el:$('ff'),html:`<p><a href="https://www.theflipflopi.com/" target="_blank" rel="noopener">The Flipflopi Project</a> is an East African movement with a mission to end single-use plastics and ensure all other plastics directly contribute to dignified circular societies and a healthy environment.</p>
   <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="A dhow covered in a patchwork of colourful flip-flop pieces sails past green hills, its crew waving from the bow."><figcaption>Flipflopi Ndogo, the world's first sailing dhow made from 100% recycled plastic</figcaption></figure>`};
 const ours=()=>`<a class="igo" href="https://www.instagram.com/theflipflopi/" target="_blank" rel="noopener">${IG}${lang==='sw'?'Tufuate kwenye Instagram':'Follow us on Instagram'}</a>`;
+// Get involved, and the specification sheet. Their Swahili is in SW below.
+const JOIN={id:'join',title:'Get involved',el:$('join'),html:`<div class="who"><h3>Trips and bookings</h3><p>Lamu Bahari Maritime Cooperative</p><a class="btn" href="https://www.instagram.com/bahari_maritime_cooparative/" target="_blank" rel="noopener">Message on Instagram</a></div><div class="who"><h3>Partnerships</h3><p>Dipesh Pabari, CEO, The Flipflopi Project</p><a class="btn" href="https://www.linkedin.com/in/dipeshpabari/" target="_blank" rel="noopener">Contact on LinkedIn</a></div><div class="who"><h3>Design and engineering</h3><p>Dr Simon Benson, naval architect</p><a class="btn" href="https://www.linkedin.com/in/simon-benson-32b1b228/" target="_blank" rel="noopener">Contact on LinkedIn</a> <!--spec--></div>`};
+const SHEET={id:'sheet',title:'Technical specification',el:$('join'),html:'<div class="sheet"><img src="info/bahari-one-spec.jpg" alt="One-page specification of Bahari One with profile, plan and body plan drawings, dimensions, construction, power system, hydrostatics and performance."></div>'};
+const TAG='<!--spec-->';   // put this in the html for a link to the sheet. claude.ai can't open a PDF, so that copy shows a picture of it
+const spec=()=>{const t=lang==='sw'?'Maelezo ya kiufundi':'Technical specification';return EXT==='json'?`<button class="btn alt" data-sheet>${t}</button>`:`<a class="btn alt" href="info/bahari-one-spec.pdf" target="_blank" rel="noopener">${t} (PDF)</a>`};
 let open=null,dotsOn=true,shift={x:0,y:0};
 const SW={
  engine:{label:'Injini',title:'Injini ya umeme',html:`<p>Boti hii imeundwa kutumia injini ya umeme ya kufungwa nyuma. Karibu haina kelele kabisa, haitoi moshi na haihitaji petroli.</p>
@@ -380,7 +437,7 @@ const SW={
    <small>Kipimo ni km 0 hadi 80. Makadirio yametokana na majaribio ya injini kwenye boti nyingine; ukienda polepole unafika mbali zaidi.</small></div>`},
  hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa takriban tani 1.5 za mbao na mihimili ya plastiki iliyorejelezwa badala ya mbao za miti.</p>
   <p>Muundo huu wa mita 8.5 umetokana na boti ya kawaida ya uvuvi iliyochapishwa na FAO, Shirika la Chakula na Kilimo la Umoja wa Mataifa. Plastiki hupinda zaidi sana kuliko mbao za miti, kwa hiyo inahitaji mataruma mengi zaidi yaliyokaribiana.</p>
-  <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p>`},
+  <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p><!--spec-->`},
  batteries:{label:'Betri',title:'Betri',html:`<p>Seti mbili za betri za lithiamu zimewekwa ndani ya viti, chini kwenye boti ili kuzilinda na kusaidia boti itulie.</p>
   <p>Kila seti ina betri nne za volti 12 zilizounganishwa kutoa volti 48, na huhifadhi takriban kWh 10.</p>
   <p>Ni za aina ya lithiamu chuma fosfati, ambayo ni thabiti zaidi kwenye joto kuliko aina nyingine za lithiamu. Uzito wake ni takriban theluthi moja ya betri za asidi na risasi, na zinaweza kuchajiwa mara nyingi zaidi.</p>
@@ -405,7 +462,10 @@ const SW={
  launching:{label:'Uzinduzi',title:'Uzinduzi',html:'<p>Siku ya uzinduzi, kutoka karakanani hadi majini.</p>'},
  flipflopi:{title:'Mradi wa Flipflopi',html:`<p><a href="https://www.theflipflopi.com/" target="_blank" rel="noopener">Mradi wa Flipflopi</a> ni vuguvugu la Afrika Mashariki lenye dhamira ya kukomesha plastiki zinazotumika mara moja tu, na kuhakikisha plastiki nyingine zote zinachangia moja kwa moja jamii za mzunguko zenye heshima na mazingira yenye afya.</p>
   <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="Jahazi lililofunikwa kwa vipande vya rangi vya ndala likisafiri kwa matanga, wafanyakazi wake wakipunga mikono."><figcaption>Flipflopi Ndogo, jahazi la kwanza duniani la matanga lililotengenezwa kwa plastiki iliyorejelezwa kwa asilimia 100</figcaption></figure>`},
+ join:{title:'Shiriki nasi',html:`<div class="who"><h3>Safari na kuhifadhi nafasi</h3><p>Lamu Bahari Maritime Cooperative</p><a class="btn" href="https://www.instagram.com/bahari_maritime_cooparative/" target="_blank" rel="noopener">Tuma ujumbe Instagram</a></div><div class="who"><h3>Ushirikiano</h3><p>Dipesh Pabari, Mkurugenzi Mtendaji, Mradi wa Flipflopi</p><a class="btn" href="https://www.linkedin.com/in/dipeshpabari/" target="_blank" rel="noopener">Wasiliana kwenye LinkedIn</a></div><div class="who"><h3>Usanifu na uhandisi</h3><p>Dkt. Simon Benson, msanifu wa meli</p><a class="btn" href="https://www.linkedin.com/in/simon-benson-32b1b228/" target="_blank" rel="noopener">Wasiliana kwenye LinkedIn</a> <!--spec--></div>`},
+ sheet:{title:'Maelezo ya kiufundi',html:SHEET.html},
  help:{title:'Jinsi ya kutumia',html:`<ul>
+  <li><b>Ziara</b>Mzunguko mfupi wa kuiona boti. Gusa picha ili kuisimamisha.</li>
   <li><b>Tazama pande zote</b>Buruta kwa kidole kimoja, au kwa kipanya. Endelea kuburuta juu ili kuona chini ya bodi.</li>
   <li><b>Kuza au punguza</b>Bana au tanua kwa vidole viwili, au zungusha gurudumu la kipanya.</li>
   <li><b>Sogeza kando</b>Buruta kwa vidole viwili, au kwa kitufe cha kulia cha kipanya.</li>
@@ -415,15 +475,15 @@ const SW={
   <li><b>Chaguo</b>Washa au zima mawimbi na vitone, au badilisha lugha.</li></ul>`}};
 // Menu words: English, Swahili
 const WORDS={gF:['Function','Matumizi'],gV:['Views','Mitazamo'],gO:['Options','Chaguo'],passengers:['Passengers','Abiria'],cargo:['Cargo','Mizigo'],tourists:['Cruise','Matembezi'],
- bow:['Bow','Omo'],stern:['Stern','Tezi'],side:['Side','Ubavu'],above:['Above','Juu'],below:['Below','Chini'],aboard:['Aboard','Ndani'],motion:['Moving sea','Mawimbi'],dotsBtn:['Info dots','Vitone']};
+ bow:['Bow','Omo'],stern:['Stern','Tezi'],side:['Side','Ubavu'],above:['Above','Juu'],below:['Below','Chini'],aboard:['Aboard','Ndani'],motion:['Moving sea','Mawimbi'],dotsBtn:['Info dots','Vitone'],tour:['Tour','Ziara'],join:['Get involved','Shiriki nasi']};
 let lang='en';
 const said=d=>lang==='sw'?SW[d.id]:d;
 function setLang(l){lang=l;const n=l==='sw'?1:0;document.documentElement.lang=l;$('langBtn').setAttribute('aria-checked',!!n);
   for(const k in WORDS)($(k)||document.querySelector(`[data-o="${k}"],[data-v="${k}"]`)).lastChild.data=WORDS[k][n];
-  $('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('ff').setAttribute('aria-label',n?'Kuhusu Mradi wa Flipflopi':'About The Flipflopi Project');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
+  $('name').lastChild.textContent=n?'Boti ya Lamu ya umeme wa jua, iliyojengwa kwa plastiki iliyorejelezwa':"Lamu's solar-electric boat built from recycled plastic";$('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('ff').setAttribute('aria-label',n?'Kuhusu Mradi wa Flipflopi':'About The Flipflopi Project');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
   for(const d of INFO){const t=said(d);d.lab.textContent=t.label;d.w=undefined;d.el.setAttribute('aria-label',(t.label||t.title)+(n?': maelezo zaidi':': more information'))}
   if(open)fill(open);try{localStorage.setItem('boat-lang',l)}catch{}}
-function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=d===ABOUT?t.html+ours():d.insta?post(d):d.profile?feed(d):(d.slides?t.html.includes(SLOT)?t.html.replace(SLOT,()=>gallery(d)):t.html+gallery(d):t.html);startGallery()}
+function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=d===ABOUT?t.html+ours():d.insta?post(d):d.profile?feed(d):(d.slides?t.html.includes(SLOT)?t.html.replace(SLOT,()=>gallery(d)):t.html+gallery(d):t.html).replace(TAG,spec);startGallery()}
 const spot=new THREE.Vector3(),Zaxis=new THREE.Vector3(0,0,1);let barH=0;
 for(const d of INFO){const b=d.el=document.createElement('button');b.className='dot';b.id='dot-'+d.id;if(d.insta)b.innerHTML=IG;b.append(d.lab=document.createElement('span'));d.lab.textContent=d.label;b.setAttribute('aria-label',(d.label||d.title)+': more information');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openInfo(d);$('dots').append(b)}
 // See-through boat, to show what is hidden in the seats
@@ -437,11 +497,11 @@ async function bare(on){(await groups.boat).traverse(o=>{if(o.isMesh&&o.userData
 async function look(d){const a=open?.xray?'x':open?.bare?'b':'',z=d?.xray?'x':d?.bare?'b':'';if(a===z)return;if(a==='x')await xray(false);if(a==='b')await bare(false);if(z==='x')await xray(true);if(z==='b')await bare(true)}
 function openInfo(d){look(d);open=d;fill(d);$('info').hidden=false;$('info').scrollTop=0;$('infoT').focus({preventScroll:true});
   if(d.from)mark();if(d.from)flyTo(new THREE.Vector3(...d.from),new THREE.Vector3(...d.look))}
-function closeInfo(){if(!open)return;const d=open;look(null);open=null;$('info').hidden=true;if(d.insta||d.profile||d.slides)$('body').replaceChildren();if(d===HELP||d===ABOUT||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
+function closeInfo(){if(!open)return;const d=open;look(null);open=null;$('info').hidden=true;if(d.insta||d.profile||d.slides)$('body').replaceChildren();if([HELP,ABOUT,JOIN,SHEET].includes(d)||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
 $('langBtn').onclick=()=>{setLang(lang==='sw'?'en':'sw');try{history.replaceState(null,'','#'+want+(lang==='sw'?'-sw':''))}catch{}};
 {let l=/(^#|-)sw$/.test(location.hash)?'sw':'';try{l||=localStorage.getItem('boat-lang')}catch{}if(l==='sw')setLang('sw')}
 $('infoX').onclick=closeInfo;
-$('dotsBtn').onclick=()=>{dotsOn=!dotsOn;$('dotsBtn').setAttribute('aria-checked',dotsOn)};$('ff').onclick=()=>open===ABOUT?closeInfo():openInfo(ABOUT);$('help').onclick=()=>open===HELP?closeInfo():openInfo(HELP);addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+$('dotsBtn').onclick=()=>{dotsOn=!dotsOn;$('dotsBtn').setAttribute('aria-checked',dotsOn)};$('join').onclick=()=>open===JOIN?closeInfo():openInfo(JOIN);$('body').addEventListener('click',e=>{if(e.target.closest('[data-sheet]'))openInfo(SHEET)});$('ff').onclick=()=>open===ABOUT?closeInfo():openInfo(ABOUT);$('help').onclick=()=>open===HELP?closeInfo():openInfo(HELP);addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 // Slide the picture clear of whatever covers it: the button bar, or an open box.
 function frameShift(now){const w=innerWidth,h=innerHeight,sheet=w<=700&&h>w;let x=0,y=Math.min(barH*.48,h*.13);
   if(open){if(sheet)y=h*.27;else x=$('info').offsetWidth/2}
@@ -457,7 +517,9 @@ function placeDots(){const w=innerWidth,h=innerHeight-barH,L=[];
   const box=L.map(d=>[d.x-15,d.y-15,d.x+15,d.y+15]),hit=(p,i)=>p[0]<4||p[2]>w-4||box.some((o,n)=>n!==i&&p[0]<o[2]&&p[2]>o[0]&&p[1]<o[3]&&p[3]>o[1]);
   L.forEach((d,i)=>{if(!d.label){d.el.className='dot s';d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`;return}const rt=[d.x+15,d.y-10,d.x+21+d.w,d.y+10],lf=[d.x-21-d.w,d.y-10,d.x-15,d.y+10],c=!hit(rt,i)?'':!hit(lf,i)?'l':'n';
     if(c!=='n')box.push(c?lf:rt);d.el.className='dot '+(d.insta?'ig ':'')+c;d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`})}
-let fly=null;
+let fly=null,sweep=null;
+// A point on the tour's slow move, k from 0 to 1
+function arc(w,k){const q=a=>a[0]*(1-k)*(1-k)+(4*a[1]-a[0]-a[2])*k*(1-k)+a[2]*k*k,r=Math.PI/180;return new THREE.Vector3().setFromSphericalCoords(q(w.r),q(w.ph)*r,(w.th[0]+(w.th[1]-w.th[0])*k)*r)}
 function view(n,now){const tall=camera.aspect<1,flat={above:1,below:-1}[n],   // straight up or down; the tiny offset only sets which way the bow points
   [p,t]=(flat?[tall?[.2-.01*flat,.5+20*flat,0]:[.2,.5+15*flat,.01],[.2,.5,0]]:V[n]).map(a=>new THREE.Vector3(...a));
   if(n!=='aboard'&&!flat){const f=Math.min(n==='side'?1.95:1.4,Math.max(1,1.45/camera.aspect));p.sub(t).multiplyScalar(f).add(t)}
@@ -493,6 +555,8 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
     let d=b.theta-a.theta;d-=Math.PI*2*Math.round(d/Math.PI/2);
     camera.position.setFromSphericalCoords(a.radius+(b.radius-a.radius)*e,a.phi+(b.phi-a.phi)*e,a.theta+d*e).add(ctl.target);
     if(k===1)fly=null}
+  else if(sweep){const k=Math.min(1,Math.max(0,(t-sweep.s)/sweep.ms));camera.position.copy(arc(sweep.w,k*k*(3-2*k))).multiplyScalar(sweep.z).add(sweep.look);ctl.target.copy(sweep.look)}
+  if(build){const q=t-build.s,d=build.d;seatsAt(Math.max(0,q));let c=0;while(d.then[c]?.[0]<=q)c++;if(c!==build.c){build.c=c;$('cap').firstChild.textContent=d.then[c-1][1+build.n]}}
   ctl.target.clamp(lo,hi);ctl.update();dive(camera.position.y<level.value);
   frameShift();renderer.render(scene,camera);placeDots()}
 
@@ -505,6 +569,31 @@ try{
   await Promise.all([sky,...need.map(k=>load(k,prog))]);await show(first);
   renderer.setAnimationLoop(frame);$('load').classList.add('off');window.ready=true;
 }catch(e){console.error(e);fail('The model could not load. Check your connection and reload.',e)}
+// Guided tour. Each step: caption in English and Swahili, where the camera goes, what it looks at, and the look of the boat.
+//   opt: passengers (if left out), cargo or tourists   ms: how long the step lasts
+//   then: captions that follow during the step, each after so many ms
+//   sweep: a slow move after arriving. th: angle round the boat (degrees, 0 = starboard side, 90 = bow), ph: angle from straight up (start, middle, end), r: distance
+const TOUR=[
+ {t:['Meet Bahari One, built in Lamu from about 1.5 tonnes of recycled plastic','Hii ni Bahari One, iliyojengwa Lamu kwa takriban tani 1.5 za plastiki iliyorejelezwa'],from:[9.2,2.6,7.4],look:[.2,1.05,0]},
+ {t:['Inside the hull: keel, frames and planks, all recycled plastic','Ndani ya bodi: mkuku, mataruma na mbao, zote za plastiki iliyorejelezwa'],then:[[4400,'Then the floor goes in','Kisha sakafu inawekwa'],[6300,'Then the seats, with space inside for the batteries','Kisha viti, vyenye nafasi ya betri ndani']],sweep:{th:[52,-62],ph:[66,20,48],r:[11.4,11.8,11.4]},look:[.1,.2,0],mode:'frames',ms:13500},
+ {t:['Four flexible solar panels top up the batteries on the move','Paneli nne za sola zinazopinda huchaji betri hata safarini'],from:[-7.4,5.6,4.4],look:[-1.5,2.1,0]},
+ {t:['Two battery banks sit low inside the seats','Seti mbili za betri ziko chini, ndani ya viti'],from:[-5.3,3.1,3.3],look:[-2.4,.45,0],mode:'xray'},
+ {t:['A 6 kW electric outboard: quiet, with no fumes and no petrol','Injini ya umeme ya kW 6: kimya, bila moshi wala petroli'],from:[-7.3,1.7,2.9],look:[-4,.75,0]},
+ {t:['Passenger transport, with Lamu Bahari, a youth-led cooperative','Usafiri wa abiria, na Lamu Bahari, ushirika unaoongozwa na vijana'],from:[4.1,2.9,9.4],look:[0,1,0]},
+ {t:['Waste and cargo transport between the islands','Usafirishaji wa taka na mizigo kati ya visiwa'],from:[6.4,3.7,7.6],look:[0,1,0],opt:'cargo'},
+ {t:['Tourist trips and sunset cruises. Come and join us','Safari za watalii na matembezi ya machweo. Karibu ujiunge nasi'],from:[-3.9,2.8,8.6],look:[0,1,0],opt:'tourists'}];
+const STEP=5500;let at=-1,timer=0,mode='',before='';
+async function setMode(m){if(m===mode)return;const was=mode;mode=m;if(was==='bare'||was==='frames')await bare(false);if(was==='xray')await xray(false);if(m==='bare'||m==='frames')await bare(true);if(m==='xray')await xray(true)}
+function step(i){clearTimeout(timer);if(i>=TOUR.length){stopTour();show(before).catch(()=>{});openInfo(JOIN);return}
+  at=i;const d=TOUR[i],n=lang==='sw'?1:0,look=new THREE.Vector3(...d.look),w=d.sweep,z=Math.min(1.8,Math.max(1,1.2/camera.aspect)),p=w?arc(w,still.matches?.5:0).add(look):new THREE.Vector3(...d.from);sweep=null;build=d.then?{s:performance.now()+1100,d,n,c:0}:null;seatsAt(build?0:1e9);p.sub(look).multiplyScalar(z).add(look);setMode(d.mode||'');flyTo(p,look);if(w&&!still.matches)sweep={w,z,look,s:performance.now()+1100,ms:d.ms-1900};
+  $('cap').firstChild.textContent=d.t[n];[...$('cap').querySelectorAll('i')].forEach((x,k)=>x.className=k<=i?'on':'');
+  show(d.opt||'passengers').catch(()=>{}).then(()=>{if(at===i){clearTimeout(timer);timer=setTimeout(()=>step(i+1),d.ms||STEP)}})}
+function startTour(){closeInfo();before=want||'passengers';for(const o of OPTS)load(o).catch(()=>{});mark();document.body.classList.add('touring');const n=lang==='sw';
+  $('cap').lastChild.innerHTML=TOUR.map(()=>'<i></i>').join('')+`<button>${n?'Mbele':'Next'}</button><button>${n?'Simamisha':'Stop'}</button>`;
+  const[b,c]=$('cap').querySelectorAll('button');b.onclick=()=>step(at+1);c.onclick=()=>stopTour(true);$('cap').hidden=false;b.focus({preventScroll:true});ctl.autoRotate=!still.matches;ctl.autoRotateSpeed=.5;step(0)}
+function stopTour(back){if(at<0)return;clearTimeout(timer);at=-1;sweep=build=null;seatsAt(1e9);ctl.autoRotate=false;setMode('');document.body.classList.remove('touring');$('cap').hidden=true;if(back)$('tour').focus({preventScroll:true})}
+$('tour').onclick=startTour;ctl.addEventListener('start',()=>stopTour());addEventListener('keydown',e=>{if(e.key==='Escape')stopTour(true)});
+if(window.ready&&location.hash==='#tour')startTour();
 // Handle for testing and for anyone extending the page.
 window.viewer={get prop(){return prop},time,camera,ctl,renderer,view,show};
 })().catch(e=>{console.error(e);fail('The 3D view stopped with an error.',e)});
