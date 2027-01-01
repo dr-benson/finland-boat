@@ -41,7 +41,9 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 .dot::before{content:"";flex:none;width:22px;height:22px;margin:11px 7px 11px 11px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 1px 6px #0b3a5299}
 .dot span{position:absolute;left:41px;white-space:nowrap}.dot.l span{left:auto;right:41px}.dot.n span{visibility:hidden}
 .dot::after{content:"";position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;animation:pulse 2.4s ease-out infinite}
+.dot.s::before{width:14px;height:14px;margin:15px;border-width:2px}.dot.s::after{left:15px;top:15px;width:14px;height:14px}
 @keyframes pulse{from{transform:scale(1);opacity:.9}70%,to{transform:scale(2.1);opacity:0}}
+.dot.ig::before{display:none}.dot.ig svg{flex:none;width:28px;height:28px;margin:8px;padding:5px;border-radius:50%;background:#fff;color:#14303e;box-shadow:0 1px 6px #0b3a5299}
 .dot[hidden]{display:none}.dot:hover{background:none}
 #info{position:fixed;z-index:2;right:10px;top:10px;width:min(400px,42vw);max-height:calc(100% - 120px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fffaf0;color:#14303e;border-radius:14px;box-shadow:0 8px 30px #0b3a5280;animation:rise .3s ease-out}
 #info[hidden]{display:none}
@@ -49,13 +51,18 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 #info h2{margin:0;font:700 26px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;outline:none}
 #info header button{width:44px;padding:0;color:#14303e;font-size:28px;line-height:1}
 #info header button:hover{background:#0b3a521a}#info button:focus-visible{outline-color:#0b3a52}
-#body{padding:0 20px 20px}#body p{margin:0 0 12px}#body figure{margin:16px 0 0}
+#body{padding:0 20px 20px}#body p{margin:0 0 12px}#body figure{margin:16px 0 0}#body video,#body iframe{display:block;width:100%;border:0;border-radius:8px;background:#05222f}
+#body .logo{width:min(250px,80%);margin:0 auto 14px;background:#fff}#body iframe.prof{height:400px;margin-top:4px}
+#body video{aspect-ratio:9/16;max-height:min(60vh,560px)}#body iframe{height:min(62vh,600px);background:#fff}
+#body .igo svg{width:22px;height:22px;margin-right:8px;border-radius:0}#body .igo{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#0b3a52;font-weight:600}
 #body img,#body svg{display:block;width:100%;height:auto;border-radius:8px}#body figcaption{margin-top:6px;font-size:14px;color:#3d5866}
 .range{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #0b3a5226;font-size:14px}.range b{display:block;font-weight:600;margin-bottom:8px;font-size:16px}
 .range div{position:relative;height:26px;margin:2px 0 8px;border-radius:4px;background:#0b3a5214}.range i{display:block;height:100%;border-radius:4px;background:var(--orange)}
 .range .more{position:absolute;top:0;opacity:.45}.range em{position:absolute;top:0;line-height:26px;font-style:normal;font-weight:600;white-space:nowrap}.range em.in{text-align:center;color:#1d0d04}.range small{display:block;font-size:13px;color:#3d5866}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
-@media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}}
+@media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}#info:has(video){max-height:90%}}
+#ff{position:fixed;left:50%;top:10px;width:76px;height:76px;margin-left:-38px;padding:3px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0b3a5266}#ff:hover{background:#fff;box-shadow:0 2px 14px #0b3a52b3}#ff img{display:block;width:100%;height:100%;border-radius:50%}
+@media(max-width:700px){#ff{width:62px;height:62px;margin-left:-31px}#made#made{font-size:0;gap:0;padding:4px 6px}#made#made img{height:28px}}
 #help{position:fixed;top:12px;right:12px;width:44px;padding:0;border-radius:50%;background:#0b3a52eb;color:#fff;font:700 22px/1 Georgia,serif;font-style:italic}
 #body ul{margin:0;padding:0;list-style:none}#body li{padding:9px 0;border-top:1px solid #0b3a5226}#body li:first-child{border:0}#body li b{display:block;font-weight:600}
 #made{position:fixed;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:#fff;color:#333;font-size:12px;text-decoration:none}
@@ -65,7 +72,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 #load.off{opacity:0;pointer-events:none}
 #load div{width:220px;height:8px;border-radius:4px;background:#f6efd233;overflow:hidden;margin:auto}
 #load i{display:block;height:100%;width:0;background:var(--orange)}
-@media(max-height:420px){#info{max-height:calc(100% - 20px)}.grp>span{display:none}}
+@media(max-height:420px){#info{max-height:calc(100% - 20px)}.grp>span{display:none}.grp{grid-template-columns:minmax(0,1fr)}#ff#ff{width:50px;height:50px;margin-left:-25px}}
 @media(prefers-reduced-motion:reduce){#load{transition:none}.dot::after,#info{animation:none}}
 </style>
 </head>
@@ -77,11 +84,12 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
     <button data-o="cargo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.500C5.500 10 4 13 4 16c0 3 2 4.500 8 4.500s8-1.500 8-4.500c0-3-1.500-6-5-8.500"/><path d="M8 3.500h8l-1.500 4h-5z"/></svg>Cargo</button>
     <button data-o="tourists" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 14a5.500 5.500 0 0 1 11 0M12 3.500v2M4.500 7l1.400 1.400M19.500 7l-1.400 1.400"/><path d="M2.500 18c2-1.500 4-1.500 6.300 0s4.300 1.500 6.400 0 4.300-1.500 6.300 0"/></svg>Cruise</button>
   </div></div>
-  <div class="grp"><span id="gV">Views</span><div class="views" id="views" role="group" aria-labelledby="gV"><button data-v="bow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 14.600 9 10.800 12 8z"/><circle cx="12" cy="3.600" r="2.200"/></svg>Bow</button><button data-v="stern" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 9.600 9 5.800 12 3z"/><circle cx="12" cy="20" r="2.200"/></svg>Stern</button><button data-v="side" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4.500c3 3 3.700 7.500 3.400 15H6.100c-.3-7.500.4-12 3.400-15z"/><circle cx="19" cy="12" r="2.200"/></svg>Side</button><button data-v="above" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.400 3.800 5.200 9 4.800 18H7.200C6.800 12 7.600 6.800 12 3z"/><circle cx="12" cy="13.500" r="2.200"/></svg>Above</button><button data-v="aboard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18l-2.500 6.500h-13z"/><path d="M12 13V9.500"/><circle cx="12" cy="6" r="2.200"/></svg>Aboard</button></div></div>
+  <div class="grp"><span id="gV">Views</span><div class="views" id="views" role="group" aria-labelledby="gV"><button data-v="bow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 14.600 9 10.800 12 8z"/><circle cx="12" cy="3.600" r="2.200"/></svg>Bow</button><button data-v="stern" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 2.800 3.700 6.600 3.400 12.500H8.600C8.300 9.600 9 5.800 12 3z"/><circle cx="12" cy="20" r="2.200"/></svg>Stern</button><button data-v="side" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 4.500c3 3 3.700 7.500 3.400 15H6.100c-.3-7.500.4-12 3.400-15z"/><circle cx="19" cy="12" r="2.200"/></svg>Side</button><button data-v="above" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.400 3.800 5.200 9 4.800 18H7.200C6.800 12 7.600 6.800 12 3z"/><circle cx="12" cy="13.500" r="2.200"/></svg>Above</button><button data-v="below" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.400 3.800 5.200 9 4.800 18H7.200C6.800 12 7.600 6.800 12 3zM12 3v7.500M12 16.500V21"/><circle cx="12" cy="13.500" r="2.200"/></svg>Below</button><button data-v="aboard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18l-2.500 6.500h-13z"/><path d="M12 13V9.500"/><circle cx="12" cy="6" r="2.200"/></svg>Aboard</button></div></div>
   <div class="grp"><span id="gO">Options</span><div class="tog" role="group" aria-labelledby="gO">
     <button id="motion" role="switch" aria-checked="true"><i></i>Moving sea</button><button id="dotsBtn" role="switch" aria-checked="true"><i></i>Info dots</button><button id="langBtn" role="switch" aria-checked="false" lang="sw"><i></i>Kiswahili</button>
   </div></div>
 </nav>
+<button id="ff" aria-label="About The Flipflopi Project" aria-haspopup="dialog"><img src="info/flipflopi-logo.png" width="288" height="288" alt=""></button>
 <button id="help" aria-label="How to use this page" aria-haspopup="dialog">i</button>
 <a id="made" href="https://www.rhino3d.com/" target="_blank" rel="noopener">Modelled in <img src="info/rhino-logo.png" width="328" height="127" alt="Rhinoceros"></a>
 <div id="dots"></div>
@@ -98,7 +106,7 @@ if(!window.THREE)return fail('The 3D library file (three-r170.js) did not load. 
 const {OrbitControls,GLTFLoader}=THREE;
 const $=i=>document.getElementById(i),OPTS=['passengers','cargo','tourists'];
 const EXT='glb';                       // model file extension
-const KB={boat:2214,scene:144,passengers:1109,cargo:1584,tourists:1520};   // for the progress bar
+const KB={boat:2219,scene:144,passengers:1109,cargo:1585,tourists:1521};   // for the progress bar
 const canvas=$('c');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
@@ -110,11 +118,11 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;r
 // Axes: metres, x forward, y up, z to starboard. Origin is 4 m forward of the transom on the base line.
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.2,6000);
 const ctl=new OrbitControls(camera,canvas);
-Object.assign(ctl,{enableDamping:true,dampingFactor:.08,minDistance:1.6,maxDistance:32,maxPolarAngle:1.5,rotateSpeed:.7});
+Object.assign(ctl,{enableDamping:true,dampingFactor:.08,minDistance:1.6,maxDistance:32,maxPolarAngle:Math.PI,rotateSpeed:.7});
 const sun=new THREE.DirectionalLight('#fff3dc',2.5);
 sun.position.set(-5,13,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;
 Object.assign(sun.shadow.camera,{left:-6.5,right:6.5,top:6.5,bottom:-6.5,near:2,far:32});
-scene.add(sun,new THREE.HemisphereLight('#fff6ea','#b9a98c',1.75));
+const sky0=new THREE.HemisphereLight('#fff6ea','#b9a98c',1.75);scene.add(sun,sky0);
 
 // Ripples: a small tiling normal map, drawn twice at different speeds.
 function ripples(){
@@ -138,10 +146,10 @@ function foamMap(){
     d[i]=255*Math.min(1,Math.max(0,(v/1.05-.25)*1.9));d[i+1]=255*Math.max(0,1-Math.min(A(X,Y)*2.3,B(X,Y)*2.6+.25));d[i+3]=255}
   const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t}
 // Half-breadth of the hull at the waterline, every 0.3565 m from x = -3.9 m.
-const HULL=[.71,.77,.82,.86,.9,.93,.96,.97,.98,.97,.96,.94,.91,.87,.82,.76,.69,.61,.5,.38,.27,.15,.05,.02];
+const HULL=[0.71,0.78,0.82,0.87,0.9,0.93,0.96,0.97,0.98,0.97,0.96,0.94,0.9,0.86,0.81,0.75,0.68,0.6,0.48,0.36,0.25,0.14,0.04,0.02];
 const level={value:.397},foamT={value:foamMap()};
 const time={value:0},rip={value:ripples()};
-const sea=new THREE.MeshStandardMaterial({color:'#14809a',roughness:.2,transparent:true,opacity:.9,envMapIntensity:.75});
+const sea=new THREE.MeshStandardMaterial({color:'#14809a',roughness:.2,transparent:true,opacity:.9,envMapIntensity:.75,side:THREE.DoubleSide});
 sea.onBeforeCompile=s=>{s.uniforms.uT=time;s.uniforms.uR=rip;s.uniforms.uF=foamT;s.uniforms.uL=level;s.uniforms.uH={value:HULL};
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
   // Ease the waves flat towards the edge of the modelled sea so it meets the open sea cleanly.
@@ -184,6 +192,10 @@ sea.onBeforeCompile=s=>{s.uniforms.uT=time;s.uniforms.uR=rip;s.uniforms.uF=foamT
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.42,.47),milk);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.7,.71),foam);
    diffuseColor.a=mix(diffuseColor.a,1.,max(foam,milk));`)
+  // the surface seen from underneath: bright overhead, darker towards the distance
+  .replace('#include <opaque_fragment>',`#include <opaque_fragment>
+   if(!gl_FrontFacing){float up=abs(normalize(vW-cameraPosition).y),gl=smoothstep(.15,.9,up+(r.x+r.y)*.45);
+    gl_FragColor=vec4(mix(vec3(.02,.24,.33),vec3(.32,.72,.78),gl)+foam*.35,.86);}`)
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness+.06*slick,.95,foam);')};
 
 // Open sea from the edge of the modelled water to the horizon, and haze to soften it.
@@ -191,8 +203,25 @@ sea.onBeforeCompile=s=>{s.uniforms.uT=time;s.uniforms.uR=rip;s.uniforms.uF=foamT
  g.holes.push(new THREE.Path([[-97.6,-97.6],[-97.6,97.6],[97.6,97.6],[97.6,-97.6]].map(a=>new THREE.Vector2(...a))));
  const m=new THREE.Mesh(new THREE.ShapeGeometry(g).rotateX(-Math.PI/2),sea);m.renderOrder=1;scene.add(m)}
 scene.fog=new THREE.FogExp2('#cbdfe9',.00062);
-const LEVEL={passengers:.397,cargo:.388,tourists:.408},TILT={passengers:.00799,cargo:0,tourists:0};
+// Below the waterline: blue water that hides the shore and sky, and more light on the bottom planks.
+let under=false,skyTex=null;const deep=new THREE.Color('#1c7f99'),haze=new THREE.Color('#cbdfe9');
+function dive(u){if(u===under)return;under=u;scene.background=u?deep:skyTex;scene.fog.color.copy(u?deep:haze);scene.fog.density=u?.03:.00062;
+  sky0.groundColor.set(u?'#bfe3e6':'#b9a98c');sky0.intensity=u?2.6:1.75}
+const LEVEL={passengers:0.397,cargo:0.388,tourists:0.408},TILT={passengers:0.00801,cargo:0,tourists:-0.00128};
 const gl=new GLTFLoader(),got={},groups={};
+// The propeller is part of the blue motor mesh. Lift it out and hang it on its own shaft, so it can turn with the sea.
+// Slowed down to PROP_RPS turns a second (anticlockwise from astern, to suit the modelled blades), as the real speed would only flicker on a screen.
+const SHAFT=[-4.268,.027,0],PROP_RPS=2.5;let prop=null;
+function propeller(root){root.updateMatrixWorld(true);let pivot=null;
+  root.traverse(o=>{if(pivot||!o.isMesh||o.material.name!=='Fitout - motor blue')return;
+    const q=o.geometry,P=q.attributes.position,N=q.attributes.normal,keep=[],p=[],n=[],v=new THREE.Vector3(),at=new THREE.Vector3(...SHAFT);
+    const near=i=>{v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld).sub(at);return Math.abs(v.x)<.06&&Math.hypot(v.y,v.z)<.16};
+    for(let i=0;i<q.index.count;i+=3){const t=[0,1,2].map(k=>q.index.getX(i+k));if(!t.every(near)){keep.push(...t);continue}
+      for(const k of t){near(k);p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,k).transformDirection(o.matrixWorld);n.push(v.x,v.y,v.z)}}
+    if(!p.length)return;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));
+    q.setIndex(keep);pivot=new THREE.Mesh(g,o.material);pivot.name='Propeller';pivot.userData={...o.userData};pivot.receiveShadow=true;pivot.position.copy(at)});
+  if(pivot)root.add(pivot);return pivot}
 // Fetch a model file, counting bytes for the progress bar. A .json file holds the same GLB as base64 text.
 async function read(name,onp){
   const r=await fetch(`${name}.${EXT}`);if(!r.ok)throw Error(name+' '+r.status);
@@ -206,6 +235,7 @@ function load(name,onp){return groups[name]??=read(name,onp).then(buf=>gl.parseA
     if(m.map)m.map.anisotropy=8;
     if(name==='scene'){m.map.wrapT=THREE.ClampToEdgeWrapping;m.map.needsUpdate=true;o.material=new THREE.MeshBasicMaterial({map:m.map,alphaTest:n.includes('sand')?0:.4,side:THREE.DoubleSide});return}
     o.castShadow=o.receiveShadow=true;m.envMapIntensity=.18});
+  if(name==='boat')prop=propeller(g.scene);
   scene.add(g.scene);g.scene.visible=name==='boat'||name==='scene';return g.scene}).catch(e=>{delete groups[name];throw e})}
 
 let current='',want='';
@@ -243,8 +273,8 @@ const INFO=[
    <span>Without canopy panels</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">25 to 55 km</em></div>
    <span>With canopy panels</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">35 to 75 km</em></div>
    <small>Bars run from 0 to 80 km. Worked out from engine trials on another boat; slower is further.</small></div>`},
- {id:'hull',label:'Hull',title:'Recycled plastic hull',at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
-  <p>The hull is built from planks of recycled plastic instead of timber. We estimate it holds about 1.5 tonnes of plastic.</p>
+ {id:'hull',label:'Hull',title:'Recycled plastic hull',bare:1,at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
+  <p>The hull is built from planks of recycled plastic instead of timber. We estimate it holds about 1.5 tonnes of plastic. The canopy, people and equipment are hidden here so you can see it.</p>
   <p>The 8.5 m design is adapted from a standard fishing boat published by the FAO, the UN's food and agriculture agency. Plastic bends far more than wood, so it needs more frames, set closer together.</p>
   <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p>
   <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Dark recycled plastic planks fixed across the bottom of an upturned boat hull in a workshop."><figcaption>This hull upside down in the workshop, with its bottom planks going on</figcaption></figure>`},
@@ -265,15 +295,44 @@ const INFO=[
    <span>Solar barge, three panels (measured)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 to 90%</em></div>
    <span>Canopy panels (estimated)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">about 40%</em></div>
    <small>The paler part depends on the weather.</small></div>`},
+ // Flag dots: no name beside them
+ {id:'kenya',label:'',title:'A youth-led cooperative',profile:'bahari_maritime_cooparative',at:[-4.18,2.34,.82],from:[-7.2,2.7,3.5],look:[-4,1.9,.6],html:`<img class="logo" src="info/lamu-bahari-logo.png" width="514" height="296" alt="Lamu Bahari Maritime Cooperative">
+  <p>This boat is for Lamu Bahari, a youth-led cooperative in the Lamu archipelago on Kenya's northern coast.</p>
+  <p>About 90% of local transport in the archipelago is by sea, and many of the boat operators are young. The cooperative aims to help its members learn boat, solar and business skills, own their boats together and share the profits fairly.</p>
+  <p>They plan to carry passengers and cargo, and to collect plastic waste for recycling. The Flipflopi Project supports them with training, mentoring and boat design.</p>`},
+ {id:'finland',label:'',title:'Supported by Finland',at:[-4.18,2.34,-.82],from:[-7.2,2.7,-3.5],look:[-4,1.9,-.6],html:`
+  <p>This project is supported by the Embassy of Finland in Nairobi, through its Fund for Local Cooperation. We are grateful for their support.</p>
+  <p>The funding has helped to train the cooperative's members and to design and build this boat.</p>`},
+ {id:'testing',video:'info/testing.mp4',poster:'info/testing.jpg',label:'Testing',title:'Testing',insta:'Dgz42ytC2n6',html:'<p>An early test on the water, with two of the four solar panels fitted.</p>',at:[4.3,1.75,0],from:[9.6,2.9,5.2],look:[3,1,0]},
+ {id:'launching',video:'info/launching.mp4',poster:'info/launching.jpg',label:'Launching',title:'Launching',insta:'DgHL75JuoUA',html:'<p>Launch day, from the workshop to the water.</p>',at:[3.05,.85,.72],from:[9.6,2.9,5.2],look:[3,1,0]},
 ];
 const HELP={id:'help',title:'How to use',el:$('help'),html:`<ul>
-  <li><b>Look around</b>Drag with one finger, or with the mouse.</li>
+  <li><b>Look around</b>Drag with one finger, or with the mouse. Keep dragging up to see under the hull.</li>
   <li><b>Zoom</b>Pinch with two fingers, or scroll.</li>
   <li><b>Move sideways</b>Drag with two fingers, or with the right mouse button.</li>
-  <li><b>Learn about a part</b>Tap an orange dot on the boat. Zoom in if a dot has no name beside it.</li>
+  <li><b>Learn about a part</b>Tap an orange dot on the boat. Zoom in if a dot has no name beside it. Dots with the Instagram icon open a video.</li>
   <li><b>Function</b>See the boat set up for passengers, cargo or a cruise.</li>
-  <li><b>Views</b>Jump to the bow, stern, side, above or aboard.</li>
+  <li><b>Views</b>Jump to the bow, stern, side, above, below or aboard.</li>
   <li><b>Options</b>Turn the moving sea and the info dots on or off, or change the language.</li></ul>`};
+// Instagram dots. A dot with `insta` (the code in the post's address) opens that post.
+//   video: a copy of the clip in the info folder, and poster: the still shown before it plays. It plays in the box, with no Instagram login.
+//   Without `video` the box shows Instagram's own preview, which links out to play; claude.ai blocks that preview, so only the link shows there.
+const IG='<svg viewBox="0 0 448 512" aria-hidden="true"><!-- Instagram icon: Font Awesome Free, CC BY 4.0 --><path fill="currentColor" d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>';
+const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+function post(d){const u='https://www.instagram.com/reel/'+d.insta+'/',t=said(d),sw=lang==='sw';
+  return (t.html||'')+(d.video?`<video src="${d.video}" poster="${d.poster||''}" controls playsinline preload="none" aria-label="${esc(t.title)}"></video>`
+   :EXT==='json'?'':`<iframe src="${u}embed/" title="${esc(t.title)}" loading="lazy" allow="encrypted-media; fullscreen"></iframe>`)
+   +`<a class="igo" href="${u}" target="_blank" rel="noopener">${sw?'Fungua kwenye Instagram':'View on Instagram'}</a>`}
+// A dot with `profile` (an Instagram account name) shows that account's recent posts under its text. Instagram keeps them up to date.
+function feed(d){const u='https://www.instagram.com/'+d.profile+'/',sw=lang==='sw';
+  return said(d).html+(EXT==='json'?'':`<iframe class="prof" src="${u}embed/" title="${sw?'Machapisho ya karibuni kwenye Instagram':'Recent Instagram posts'}" loading="lazy"></iframe>`)
+   +`<a class="igo" href="${u}" target="_blank" rel="noopener">${IG}${sw?'Fuata ushirika kwenye Instagram':'Follow the cooperative on Instagram'}</a>`}
+// The Flipflopi logo at the top of the page. Its Swahili is in SW below.
+const ABOUT={id:'flipflopi',title:'The Flipflopi Project',el:$('ff'),html:`<p><b>The Flipflopi Project</b> is an East African circular economy movement, born on Lamu Island in 2016.</p>
+  <p>We built the world's first sailing dhow from 100% recycled plastic and <b>30,000 discarded flip-flops</b>.</p>
+  <p>We work to end single-use plastics through education, heritage boat-building with recycled plastic, and campaigning for better laws.</p>
+  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="A dhow covered in a patchwork of colourful flip-flop pieces sails past green hills, its crew waving from the bow."><figcaption>The Flipflopi dhow under sail</figcaption></figure>`};
+const ours=()=>`<a class="igo" href="https://www.instagram.com/theflipflopi/" target="_blank" rel="noopener">${IG}${lang==='sw'?'Tufuate kwenye Instagram':'Follow us on Instagram'}</a>`;
 let open=null,dotsOn=true,shift={x:0,y:0};
 const SW={
  engine:{label:'Injini',title:'Injini ya umeme',html:`<p>Boti hii imeundwa kutumia injini ya umeme ya kufungwa nyuma. Karibu haina kelele kabisa, haitoi moshi na haihitaji petroli.</p>
@@ -288,7 +347,7 @@ const SW={
    <span>Bila paneli za paa</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">km 25 hadi 55</em></div>
    <span>Pamoja na paneli za paa</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">km 35 hadi 75</em></div>
    <small>Kipimo ni km 0 hadi 80. Makadirio yametokana na majaribio ya injini kwenye boti nyingine; ukienda polepole unafika mbali zaidi.</small></div>`},
- hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa mbao za plastiki iliyorejelezwa badala ya mbao za miti. Tunakadiria kuwa ina takriban tani 1.5 za plastiki.</p>
+ hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa mbao za plastiki iliyorejelezwa badala ya mbao za miti. Tunakadiria kuwa ina takriban tani 1.5 za plastiki. Paa, watu na vifaa vimefichwa hapa ili uione vizuri.</p>
   <p>Muundo huu wa mita 8.5 umetokana na boti ya kawaida ya uvuvi iliyochapishwa na FAO, Shirika la Chakula na Kilimo la Umoja wa Mataifa. Plastiki hupinda zaidi sana kuliko mbao za miti, kwa hiyo inahitaji mataruma mengi zaidi yaliyokaribiana.</p>
   <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p>
   <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Mbao nyeusi za plastiki iliyorejelezwa zikiwa zimefungwa chini ya bodi ya boti iliyopinduliwa."><figcaption>Bodi hii ikiwa imepinduliwa karakanani, mbao za chini zikiwekwa</figcaption></figure>`},
@@ -307,56 +366,74 @@ const SW={
    <span>Tishari la sola, paneli tatu (imepimwa)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 hadi 90%</em></div>
    <span>Paneli za paa (makadirio)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">takriban 40%</em></div>
    <small>Sehemu iliyofifia inategemea hali ya hewa.</small></div>`},
+ kenya:{label:'',title:'Ushirika unaoongozwa na vijana',html:`<img class="logo" src="info/lamu-bahari-logo.png" width="514" height="296" alt="Lamu Bahari Maritime Cooperative"><p>Boti hii ni ya Lamu Bahari, ushirika unaoongozwa na vijana katika visiwa vya Lamu, pwani ya kaskazini mwa Kenya.</p>
+  <p>Takriban asilimia 90 ya usafiri katika visiwa hivi hufanyika baharini, na waendeshaji boti wengi ni vijana. Ushirika unalenga kuwasaidia wanachama kujifunza ujuzi wa boti, sola na biashara, kumiliki boti zao kwa pamoja na kugawana faida kwa haki.</p>
+  <p>Wanapanga kubeba abiria na mizigo, na kukusanya taka za plastiki ili zirejelezwe. Mradi wa Flipflopi unawasaidia kwa mafunzo, ushauri na usanifu wa boti.</p>`},
+ finland:{label:'',title:'Kwa msaada wa Ufini',html:`<p>Mradi huu unasaidiwa na Ubalozi wa Ufini jijini Nairobi, kupitia Mfuko wake wa Ushirikiano wa Ndani. Tunashukuru kwa msaada wao.</p>
+  <p>Ufadhili huu umesaidia kuwafunza wanachama wa ushirika na kusanifu na kujenga boti hii.</p>`},
+ testing:{label:'Majaribio',title:'Majaribio',html:'<p>Jaribio la mapema majini, boti ikiwa na paneli mbili kati ya nne za sola.</p>'},
+ launching:{label:'Uzinduzi',title:'Uzinduzi',html:'<p>Siku ya uzinduzi, kutoka karakanani hadi majini.</p>'},
+ flipflopi:{title:'Mradi wa Flipflopi',html:`<p><b>Mradi wa Flipflopi</b> ni vuguvugu la uchumi wa mzunguko la Afrika Mashariki, lililoanzishwa katika Kisiwa cha Lamu mwaka 2016.</p>
+  <p>Tulijenga jahazi la kwanza duniani la matanga kwa plastiki iliyorejelezwa kwa asilimia 100 na <b>ndala 30,000 zilizotupwa</b>.</p>
+  <p>Tunafanya kazi kukomesha plastiki zinazotumika mara moja tu, kupitia elimu, ujenzi wa boti za jadi kwa plastiki iliyorejelezwa, na kampeni za kupata sheria bora.</p>
+  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="Jahazi lililofunikwa kwa vipande vya rangi vya ndala likisafiri kwa matanga, wafanyakazi wake wakipunga mikono."><figcaption>Jahazi la Flipflopi likisafiri kwa matanga</figcaption></figure>`},
  help:{title:'Jinsi ya kutumia',html:`<ul>
-  <li><b>Tazama pande zote</b>Buruta kwa kidole kimoja, au kwa kipanya.</li>
+  <li><b>Tazama pande zote</b>Buruta kwa kidole kimoja, au kwa kipanya. Endelea kuburuta juu ili kuona chini ya bodi.</li>
   <li><b>Kuza au punguza</b>Bana au tanua kwa vidole viwili, au zungusha gurudumu la kipanya.</li>
   <li><b>Sogeza kando</b>Buruta kwa vidole viwili, au kwa kitufe cha kulia cha kipanya.</li>
-  <li><b>Jifunze kuhusu sehemu</b>Gusa kitone cha rangi ya machungwa kwenye boti. Ikiwa kitone hakina jina, kuza picha.</li>
+  <li><b>Jifunze kuhusu sehemu</b>Gusa kitone cha rangi ya machungwa kwenye boti. Ikiwa kitone hakina jina, kuza picha. Vitone vyenye alama ya Instagram hufungua video.</li>
   <li><b>Matumizi</b>Ona boti ikiwa tayari kwa abiria, mizigo au matembezi.</li>
-  <li><b>Mitazamo</b>Nenda moja kwa moja kwenye omo, tezi, ubavu, juu au ndani.</li>
+  <li><b>Mitazamo</b>Nenda moja kwa moja kwenye omo, tezi, ubavu, juu, chini au ndani.</li>
   <li><b>Chaguo</b>Washa au zima mawimbi na vitone, au badilisha lugha.</li></ul>`}};
 // Menu words: English, Swahili
 const WORDS={gF:['Function','Matumizi'],gV:['Views','Mitazamo'],gO:['Options','Chaguo'],passengers:['Passengers','Abiria'],cargo:['Cargo','Mizigo'],tourists:['Cruise','Matembezi'],
- bow:['Bow','Omo'],stern:['Stern','Tezi'],side:['Side','Ubavu'],above:['Above','Juu'],aboard:['Aboard','Ndani'],motion:['Moving sea','Mawimbi'],dotsBtn:['Info dots','Vitone']};
+ bow:['Bow','Omo'],stern:['Stern','Tezi'],side:['Side','Ubavu'],above:['Above','Juu'],below:['Below','Chini'],aboard:['Aboard','Ndani'],motion:['Moving sea','Mawimbi'],dotsBtn:['Info dots','Vitone']};
 let lang='en';
 const said=d=>lang==='sw'?SW[d.id]:d;
 function setLang(l){lang=l;const n=l==='sw'?1:0;document.documentElement.lang=l;$('langBtn').setAttribute('aria-checked',!!n);
   for(const k in WORDS)($(k)||document.querySelector(`[data-o="${k}"],[data-v="${k}"]`)).lastChild.data=WORDS[k][n];
-  $('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
-  for(const d of INFO){const t=said(d);d.lab.textContent=t.label;d.w=undefined;d.el.setAttribute('aria-label',t.label+(n?': maelezo zaidi':': more information'))}
+  $('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('ff').setAttribute('aria-label',n?'Kuhusu Mradi wa Flipflopi':'About The Flipflopi Project');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
+  for(const d of INFO){const t=said(d);d.lab.textContent=t.label;d.w=undefined;d.el.setAttribute('aria-label',(t.label||t.title)+(n?': maelezo zaidi':': more information'))}
   if(open)fill(open);try{localStorage.setItem('boat-lang',l)}catch{}}
-function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=t.html}
+function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=d===ABOUT?t.html+ours():d.insta?post(d):d.profile?feed(d):t.html}
 const spot=new THREE.Vector3(),Zaxis=new THREE.Vector3(0,0,1);let barH=0;
-for(const d of INFO){const b=d.el=document.createElement('button');b.className='dot';b.id='dot-'+d.id;b.append(d.lab=document.createElement('span'));d.lab.textContent=d.label;b.setAttribute('aria-label',d.label+': more information');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openInfo(d);$('dots').append(b)}
+for(const d of INFO){const b=d.el=document.createElement('button');b.className='dot';b.id='dot-'+d.id;if(d.insta)b.innerHTML=IG;b.append(d.lab=document.createElement('span'));d.lab.textContent=d.label;b.setAttribute('aria-label',(d.label||d.title)+': more information');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openInfo(d);$('dots').append(b)}
 // See-through boat, to show what is hidden in the seats
 const SOLID=/battery|label blue|cable|victron|Fitout - red/;
 async function xray(on){const b=await groups.boat;b?.traverse(o=>{if(!o.isMesh||SOLID.test(o.material.name))return;const m=o.material;m.transparent=on;m.opacity=on?.09:1;m.depthWrite=!on;o.castShadow=!on;m.needsUpdate=true});
-  for(const k of OPTS)if(groups[k])(await groups[k]).traverse(o=>{if(o.isMesh&&o.material!==sea)o.visible=!on});renderer.shadowMap.needsUpdate=true}
-function openInfo(d){if(!!d.xray!==!!open?.xray)xray(!!d.xray);open=d;fill(d);$('info').hidden=false;$('info').scrollTop=0;$('infoT').focus({preventScroll:true});
+  await hideLoad(on)}
+// People, cargo and furnishings
+async function hideLoad(on){for(const k of OPTS)if(groups[k])(await groups[k]).traverse(o=>{if(o.isMesh&&o.material!==sea)o.visible=!on});renderer.shadowMap.needsUpdate=true}
+// Bare hull: hide the canopy, engine, electrics and equipment too. The build tags those parts 'fit'.
+async function bare(on){(await groups.boat).traverse(o=>{if(o.isMesh&&o.userData.part==='fit')o.visible=!on});await hideLoad(on)}
+async function look(d){const a=open?.xray?'x':open?.bare?'b':'',z=d?.xray?'x':d?.bare?'b':'';if(a===z)return;if(a==='x')await xray(false);if(a==='b')await bare(false);if(z==='x')await xray(true);if(z==='b')await bare(true)}
+function openInfo(d){look(d);open=d;fill(d);$('info').hidden=false;$('info').scrollTop=0;$('infoT').focus({preventScroll:true});
   if(d.from)mark();if(d.from)flyTo(new THREE.Vector3(...d.from),new THREE.Vector3(...d.look))}
-function closeInfo(){if(!open)return;const d=open;if(d.xray)xray(false);open=null;$('info').hidden=true;if(d===HELP||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
+function closeInfo(){if(!open)return;const d=open;look(null);open=null;$('info').hidden=true;if(d.insta||d.profile)$('body').replaceChildren();if(d===HELP||d===ABOUT||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
 $('langBtn').onclick=()=>{setLang(lang==='sw'?'en':'sw');try{history.replaceState(null,'','#'+want+(lang==='sw'?'-sw':''))}catch{}};
 {let l=/(^#|-)sw$/.test(location.hash)?'sw':'';try{l||=localStorage.getItem('boat-lang')}catch{}if(l==='sw')setLang('sw')}
 $('infoX').onclick=closeInfo;
-$('dotsBtn').onclick=()=>{dotsOn=!dotsOn;$('dotsBtn').setAttribute('aria-checked',dotsOn)};$('help').onclick=()=>open===HELP?closeInfo():openInfo(HELP);addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+$('dotsBtn').onclick=()=>{dotsOn=!dotsOn;$('dotsBtn').setAttribute('aria-checked',dotsOn)};$('ff').onclick=()=>open===ABOUT?closeInfo():openInfo(ABOUT);$('help').onclick=()=>open===HELP?closeInfo():openInfo(HELP);addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 // Slide the picture clear of whatever covers it: the button bar, or an open box.
 function frameShift(now){const w=innerWidth,h=innerHeight,sheet=w<=700&&h>w;let x=0,y=Math.min(barH*.48,h*.13);
   if(open){if(sheet)y=h*.27;else x=$('info').offsetWidth/2}
   const k=now||still.matches?1:.12;shift.x+=(x-shift.x)*k;shift.y+=(y-shift.y)*k;
   camera.setViewOffset(w,h,Math.round(shift.x),Math.round(shift.y),w,h)}
+const t0=d=>d.label?d.lab.offsetWidth||80:0;
 function placeDots(){const w=innerWidth,h=innerHeight-barH,L=[];
   for(const d of INFO){spot.set(...d.at).applyAxisAngle(Zaxis,TILT[current]||0).project(camera);d.x=(spot.x+1)/2*w;d.y=(1-spot.y)/2*innerHeight;
-    const show=dotsOn&&!open&&spot.z<1&&d.x>8&&d.x<w-8&&d.y>8&&d.y<h;d.el.hidden=!show;if(show){L.push(d);d.w??=d.lab.offsetWidth||80}}
+    const show=dotsOn&&!open&&spot.z<1&&d.x>8&&d.x<w-8&&d.y>8&&d.y<h;d.el.hidden=!show;if(show){L.push(d);d.w??=t0(d)}}
   // nudge dots apart so each can be tapped
   for(let n=0;n<8;n++)for(let i=0;i<L.length;i++)for(let j=0;j<i;j++){const a=L[i],b=L[j];let dx=a.x-b.x,dy=a.y-b.y,q=Math.hypot(dx,dy);if(q<34){if(q<1){dx=1;dy=0;q=1}const k=(34-q)/2/q;a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k}}
   // put each name on the side with room, or leave it off until the visitor zooms in
   const box=L.map(d=>[d.x-15,d.y-15,d.x+15,d.y+15]),hit=(p,i)=>p[0]<4||p[2]>w-4||box.some((o,n)=>n!==i&&p[0]<o[2]&&p[2]>o[0]&&p[1]<o[3]&&p[3]>o[1]);
-  L.forEach((d,i)=>{const rt=[d.x+15,d.y-10,d.x+21+d.w,d.y+10],lf=[d.x-21-d.w,d.y-10,d.x-15,d.y+10],c=!hit(rt,i)?'':!hit(lf,i)?'l':'n';
-    if(c!=='n')box.push(c?lf:rt);d.el.className='dot '+c;d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`})}
+  L.forEach((d,i)=>{if(!d.label){d.el.className='dot s';d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`;return}const rt=[d.x+15,d.y-10,d.x+21+d.w,d.y+10],lf=[d.x-21-d.w,d.y-10,d.x-15,d.y+10],c=!hit(rt,i)?'':!hit(lf,i)?'l':'n';
+    if(c!=='n')box.push(c?lf:rt);d.el.className='dot '+(d.insta?'ig ':'')+c;d.el.style.transform=`translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px)`})}
 let fly=null;
-function view(n,now){const tall=camera.aspect<1,[p,t]=(n==='above'?(tall?[[-3.2,15.5,.01],[-.6,.5,0]]:[[-.6,15,2.6],[-.6,.5,0]]):V[n]).map(a=>new THREE.Vector3(...a));
-  if(n!=='aboard'&&n!=='above'){const f=Math.min(n==='side'?1.95:1.4,Math.max(1,1.45/camera.aspect));p.sub(t).multiplyScalar(f).add(t)}
-  p.y=Math.max(p.y,.9);flyTo(p,t,now)}
+function view(n,now){const tall=camera.aspect<1,flat={above:1,below:-1}[n],   // straight up or down; the tiny offset only sets which way the bow points
+  [p,t]=(flat?[tall?[.2-.01*flat,.5+20*flat,0]:[.2,.5+15*flat,.01],[.2,.5,0]]:V[n]).map(a=>new THREE.Vector3(...a));
+  if(n!=='aboard'&&!flat){const f=Math.min(n==='side'?1.95:1.4,Math.max(1,1.45/camera.aspect));p.sub(t).multiplyScalar(f).add(t)}
+  if(!flat)p.y=Math.max(p.y,.9);flyTo(p,t,now)}
 function flyTo(p,t,now){
   if(now||still.matches){camera.position.copy(p);ctl.target.copy(t);ctl.update();fly=null}
   else fly={p0:camera.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
@@ -366,7 +443,7 @@ ctl.addEventListener('start',()=>fly=null);
 $('motion').onclick=()=>{paused=!paused;label()};
 const mark=v=>{for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v)};mark('bow');ctl.addEventListener('start',()=>mark());
 $('views').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){closeInfo();view(v);mark(v)}});
-$('opts').addEventListener('click',e=>{const o=e.target.closest('button')?.dataset.o;if(o){if(open?.xray)closeInfo();show(o).catch(()=>{});try{history.replaceState(null,'','#'+o+(lang==='sw'?'-sw':''))}catch{}}});
+$('opts').addEventListener('click',e=>{const o=e.target.closest('button')?.dataset.o;if(o){if(open?.xray||open?.bare)closeInfo();show(o).catch(()=>{});try{history.replaceState(null,'','#'+o+(lang==='sw'?'-sw':''))}catch{}}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-')[0];if(OPTS.includes(h))show(h).catch(()=>{})});
 canvas.addEventListener('keydown',e=>{const s=new THREE.Spherical().setFromVector3(camera.position.clone().sub(ctl.target)),k=e.key;
   if(k==='ArrowLeft')s.theta-=.12;else if(k==='ArrowRight')s.theta+=.12;else if(k==='ArrowUp')s.phi-=.08;else if(k==='ArrowDown')s.phi+=.08;
@@ -381,26 +458,27 @@ new ResizeObserver(()=>{barH=$('bar').offsetHeight+10}).observe($('bar'));barH=$
 let last=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   if(!paused)time.value=(time.value+dt)%3320;
+  if(prop)prop.rotation.x=-time.value*PROP_RPS*2*Math.PI;
   if(fly){let k=Math.min(1,(t-fly.s)/1100);const e=k*k*(3-2*k);
     ctl.target.lerpVectors(fly.t0,fly.t,e);
     const a=new THREE.Spherical().setFromVector3(fly.p0.clone().sub(fly.t0)),b=new THREE.Spherical().setFromVector3(fly.p.clone().sub(fly.t));
     let d=b.theta-a.theta;d-=Math.PI*2*Math.round(d/Math.PI/2);
     camera.position.setFromSphericalCoords(a.radius+(b.radius-a.radius)*e,a.phi+(b.phi-a.phi)*e,a.theta+d*e).add(ctl.target);
     if(k===1)fly=null}
-  ctl.target.clamp(lo,hi);ctl.update();if(camera.position.y<.75)camera.position.y=.75;
+  ctl.target.clamp(lo,hi);ctl.update();dive(camera.position.y<level.value);
   frameShift();renderer.render(scene,camera);placeDots()}
 
 const first=OPTS.find(o=>o===location.hash.slice(1).split('-')[0])||'passengers';
 const need=['boat','scene',first],total=need.reduce((a,k)=>a+KB[k]*1000,0);
 const prog=()=>$('p').style.width=Math.min(100,100*need.reduce((a,k)=>a+(got[k]||0),0)/total)+'%';
 try{
-  const sky=new THREE.TextureLoader().loadAsync('tex/sky.jpg').then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;scene.background=t;
+  const sky=new THREE.TextureLoader().loadAsync('tex/sky.jpg').then(t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;skyTex=t;scene.background=under?deep:t;
     const g=new THREE.PMREMGenerator(renderer);scene.environment=g.fromEquirectangular(t).texture;g.dispose()});
   await Promise.all([sky,...need.map(k=>load(k,prog))]);await show(first);
   renderer.setAnimationLoop(frame);$('load').classList.add('off');window.ready=true;
 }catch(e){console.error(e);fail('The model could not load. Check your connection and reload.',e)}
 // Handle for testing and for anyone extending the page.
-window.viewer={camera,ctl,renderer,view,show};
+window.viewer={get prop(){return prop},time,camera,ctl,renderer,view,show};
 })().catch(e=>{console.error(e);fail('The 3D view stopped with an error.',e)});
 </script>
 </body>
