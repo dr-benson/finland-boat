@@ -52,15 +52,18 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 #info header button{width:44px;padding:0;color:#14303e;font-size:28px;line-height:1}
 #info header button:hover{background:#0b3a521a}#info button:focus-visible{outline-color:#0b3a52}
 #body{padding:0 20px 20px}#body p{margin:0 0 12px}#body figure{margin:16px 0 0}#body video,#body iframe{display:block;width:100%;border:0;border-radius:8px;background:#05222f}
-#body .logo{width:min(250px,80%);margin:0 auto 14px;background:#fff}#body iframe.prof{height:400px;margin-top:4px}
+#body .logo.round{width:130px;border-radius:50%}#body .logo{width:min(250px,80%);margin:0 auto 14px;background:#fff}#body iframe.prof{height:400px;margin-top:4px}
+#body .gal{margin-top:16px}#body .track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px}#body .track::-webkit-scrollbar{display:none}
+#body .track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always}#body .track img,#body .track video{aspect-ratio:3/2;height:auto;max-height:none;object-fit:cover}#body .track video{object-fit:contain}
+#body .step{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}#body .step span{min-width:44px;text-align:center;font-weight:600}#body .step button{width:44px;padding:0 0 4px;color:#fff;background:#0b3a52;border-radius:50%;font-size:28px;line-height:1}#body .step button:disabled{opacity:.3;cursor:default}
 #body video{aspect-ratio:9/16;max-height:min(60vh,560px)}#body iframe{height:min(62vh,600px);background:#fff}
-#body .igo svg{width:22px;height:22px;margin-right:8px;border-radius:0}#body .igo{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#0b3a52;font-weight:600}
+#body .igo svg{width:22px;height:22px;margin-right:8px;border-radius:0}#body p a{color:#0b3a52;font-weight:600}#body .igo{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:#0b3a52;font-weight:600}
 #body img,#body svg{display:block;width:100%;height:auto;border-radius:8px}#body figcaption{margin-top:6px;font-size:14px;color:#3d5866}
 .range{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #0b3a5226;font-size:14px}.range b{display:block;font-weight:600;margin-bottom:8px;font-size:16px}
 .range div{position:relative;height:26px;margin:2px 0 8px;border-radius:4px;background:#0b3a5214}.range i{display:block;height:100%;border-radius:4px;background:var(--orange)}
 .range .more{position:absolute;top:0;opacity:.45}.range em{position:absolute;top:0;line-height:26px;font-style:normal;font-weight:600;white-space:nowrap}.range em.in{text-align:center;color:#1d0d04}.range small{display:block;font-size:13px;color:#3d5866}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
-@media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}#info:has(video){max-height:90%}}
+@media(max-width:700px) and (orientation:portrait){#info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:16px 16px 0 0}#info:has(video){max-height:90%}#info:has(.gal){max-height:72%}}
 #ff{position:fixed;left:50%;top:10px;width:76px;height:76px;margin-left:-38px;padding:3px;border-radius:50%;background:#fff;box-shadow:0 1px 8px #0b3a5266}#ff:hover{background:#fff;box-shadow:0 2px 14px #0b3a52b3}#ff img{display:block;width:100%;height:100%;border-radius:50%}
 @media(max-width:700px){#ff{width:62px;height:62px;margin-left:-31px}#made#made{font-size:0;gap:0;padding:4px 6px}#made#made img{height:28px}}
 #help{position:fixed;top:12px;right:12px;width:44px;padding:0;border-radius:50%;background:#0b3a52eb;color:#fff;font:700 22px/1 Georgia,serif;font-style:italic}
@@ -256,41 +259,60 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 // Info dots. To add one, copy an entry.
 //   at:   where the dot sits (metres: forward of midships, up, to starboard)
 //   from: where the camera moves to, looking at `look`
+//   slides: pictures and videos to swipe through under the text, each with a caption (sw: the Swahili)
 //   html: what the box shows: text, pictures (kept in the info folder) or inline SVG diagrams
 const INFO=[
- {id:'engine',label:'Engine',title:'Electric engine',at:[-4.2,1.14,0],from:[-7.3,2,2.7],look:[-4,.75,0],html:`
+ {id:'engine',label:'Engine',title:'Electric engine',slides:[
+  {src:'info/electric-outboard-1.jpg',alt:'Six people in orange lifejackets on a small painted boat under way, seen from astern, with an electric outboard on the transom.',cap:'Testing an electric outboard on the water',
+   sw:{alt:'Watu sita waliovaa maboya ya rangi ya machungwa kwenye boti ndogo yenye injini ya umeme nyuma.',cap:'Kujaribu injini ya umeme majini'}},
+  {src:'info/electric-outboard-2.mp4',poster:'info/electric-outboard-2.jpg',alt:'Video: steering with an electric outboard, then sacks of cargo under a solar canopy.',cap:'Under way with an electric motor, a full load and a solar canopy',
+   sw:{alt:'Video: kuendesha boti kwa injini ya umeme, kisha magunia ya mizigo chini ya paa la sola.',cap:'Safarini kwa injini ya umeme, mzigo kamili na paa la sola'}},
+  {src:'info/electric-outboard-3.jpg',alt:'Close-up of a grey ePropulsion electric outboard clamped to the stern of a boat.',cap:'An ePropulsion motor fitted to the stern',
+   sw:{alt:'Injini ya umeme ya ePropulsion ya rangi ya kijivu iliyofungwa nyuma ya boti.',cap:'Injini ya ePropulsion ikiwa imefungwa nyuma ya boti'}}],at:[-4.2,1.14,0],from:[-7.3,2,2.7],look:[-4,.75,0],html:`
   <p>This boat is designed around an electric outboard. It is almost silent, gives off no exhaust fumes and needs no petrol.</p>
   <p>We have tested the ePropulsion Navy 6 on several boats.</p>
-  <p>We are also testing other options, including drop-in electric motors that convert a conventional petrol outboard.</p>
-  <figure><img src="info/electric-outboard.jpg" width="1000" height="667" alt="Six people in orange lifejackets on a small painted boat under way, seen from astern, with an electric outboard on the transom."><figcaption>Testing an electric outboard on the water</figcaption></figure>`},
- {id:'solar',label:'Solar panels',title:'Solar canopy',at:[-1.43,2.52,0],from:[-7.4,5.6,4.4],look:[-1.5,2.1,0],html:`
-  <p>The canopy gives shade and helps charge the batteries. It carries four flexible solar panels of 580 W each, about 2.3 kW in total.</p>
-  <p>Flexible panels are light, at about 7 kg each, and bend to fit the curved roof.</p>
-  <p>The batteries get their main charge from the solar panels on our barge. The panels on the boat top them up through the day, so it can go further.</p>
-  <figure><img src="info/solar-canopy.jpg" width="1200" height="675" alt="A wooden boat loaded with sacks, with flexible solar panels bent over its curved canopy."><figcaption>Flexible panels on the curved canopy of another boat</figcaption></figure>
+  <p>We are also testing other options, including drop-in electric motors that convert a conventional petrol outboard.</p>`},
+ {id:'solar',label:'Solar panels',title:'Solar canopy',slides:[
+  {src:'info/solar-canopy-1.jpg',alt:'A wooden boat loaded with sacks, with flexible solar panels bent over its curved canopy.',cap:'Flexible panels were first tested on the Flipflopi taxi boat',
+   sw:{alt:'Boti ya mbao iliyobeba magunia, yenye paneli za sola zilizopindwa juu ya paa.',cap:'Paneli zinazopinda zilijaribiwa kwanza kwenye boti ya teksi ya Flipflopi'}},
+  {src:'info/solar-canopy-2.jpg',alt:'Two people on a beached boat bend a large flexible solar panel into a curve.',cap:'Bending a flexible panel into place',
+   sw:{alt:'Watu wawili kwenye boti iliyo ufukweni wakipinda paneli kubwa ya sola.',cap:'Kupinda paneli na kuiweka mahali pake'}}],at:[-1.43,2.52,0],from:[-7.4,5.6,4.4],look:[-1.5,2.1,0],html:`
+  <p>The canopy gives shade and helps charge the batteries. It carries four flexible 580 W solar panels.</p>
+  <p>Flexible panels are light, at about 7 kg each, and bend to fit the curved canopy roof.</p>
+  <p>The panels act as a range extender, topping up the boat batteries throughout the day so it can go further.</p>
+  <!--gallery-->
   <div class="range" role="img" aria-label="Estimated range on one charged battery bank, depending on speed: 25 to 55 km without the canopy panels, 35 to 75 km with them.">
    <b>Estimated range on one battery bank</b>
    <span>Without canopy panels</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">25 to 55 km</em></div>
    <span>With canopy panels</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">35 to 75 km</em></div>
    <small>Bars run from 0 to 80 km. Worked out from engine trials on another boat; slower is further.</small></div>`},
- {id:'hull',label:'Hull',title:'Recycled plastic hull',bare:1,at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
-  <p>The hull is built from planks of recycled plastic instead of timber. We estimate it holds about 1.5 tonnes of plastic. The canopy, people and equipment are hidden here so you can see it.</p>
+ {id:'hull',label:'Hull',title:'Recycled plastic hull',slides:[
+  {src:'info/hull-planking-1.jpg',alt:'Three boatbuilders fix dark planks across the bottom of an upturned boat hull in a thatched workshop.',cap:'Fixing the bottom planks, with the hull upside down in the workshop',
+   sw:{alt:'Mafundi watatu wakifunga mbao nyeusi chini ya bodi ya boti iliyopinduliwa, ndani ya karakana ya makuti.',cap:'Kufunga mbao za chini, bodi ikiwa imepinduliwa karakanani'}},
+  {src:'info/hull-planking-2.jpg',alt:'Dark recycled plastic planks fixed across the bottom of an upturned boat hull.',cap:'The bottom planks in place',
+   sw:{alt:'Mbao nyeusi za plastiki iliyorejelezwa zikiwa zimefungwa chini ya bodi ya boti iliyopinduliwa.',cap:'Mbao za chini zikiwa zimefungwa'}},
+  {src:'info/hull-planking-3.jpg',alt:'A boatbuilder kneels beside the bow of a part-built hull in a thatched workshop, with the first plastic planks fixed to the stem.',cap:'Shaping and fitting planks at the bow',
+   sw:{alt:'Fundi akipiga magoti kando ya omo ya boti inayojengwa ndani ya karakana ya makuti.',cap:'Kuchonga na kufunga mbao kwenye omo'}}],bare:1,at:[1.7,.85,1],from:[7.8,2.3,6.9],look:[2.3,.75,0],html:`
+  <p>The hull is built from about 1.5 tonnes of recycled plastic planks and beams instead of timber.</p>
   <p>The 8.5 m design is adapted from a standard fishing boat published by the FAO, the UN's food and agriculture agency. Plastic bends far more than wood, so it needs more frames, set closer together.</p>
-  <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p>
-  <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Dark recycled plastic planks fixed across the bottom of an upturned boat hull in a workshop."><figcaption>This hull upside down in the workshop, with its bottom planks going on</figcaption></figure>`},
+  <p>Plastic does not rot. A damaged plank can be replaced on its own, and old planks can be melted down to make new ones.</p>`},
  {id:'batteries',label:'Batteries',title:'Batteries',xray:1,at:[-1.9,.8,-.35],from:[-5.3,3.1,3.3],look:[-2.4,.45,0],html:`
-  <p>Two banks of lithium batteries sit inside the seats, low in the boat to help keep it steady. The boat is see-through here so you can find them.</p>
+  <p>Two banks of lithium batteries sit inside the seats, low in the boat to keep them protected and help keep the boat stable.</p>
   <p>Each bank is four 12 V batteries joined to make 48 V, and stores about 10 kWh.</p>
   <p>They are lithium iron phosphate, which stays more stable when hot than other lithium types. They weigh about a third as much as lead-acid batteries and last for many more charges.</p>
-  <p>Electronics inside each battery protect it from overcharging, running flat and overheating.</p>
+  <p>Electronics inside each battery protect them from overcharging, running flat and overheating.</p>
   <figure><img src="info/batteries.jpg" width="1200" height="800" alt="Black 12 volt lithium batteries joined by thick orange cables on a boat."><figcaption>Lithium batteries on trial in our electric taxi boat</figcaption></figure>`},
- {id:'charging',label:'Charging',title:'Charging',xray:1,at:[-2.45,.9,.6],from:[-4.6,2.5,3.7],look:[-2.4,.5,.2],html:`
+ {id:'charging',label:'Charging',title:'Charging',slides:[
+  {src:'info/solar-barge-1.jpg',alt:'A person wiring a control box under three solar panels on a floating barge beside a beach.',cap:'Wiring the solar barge',
+   sw:{alt:'Mtu akiunganisha nyaya chini ya paneli tatu za sola kwenye tishari kando ya ufuo.',cap:'Kuunganisha nyaya za tishari la sola'}},
+  {src:'info/solar-barge-2.mp4',poster:'info/solar-barge-2.jpg',alt:'Video: a boat with a battery box and electric outboards, moored beside a barge with raised solar panels.',cap:'Alongside the solar barge, with batteries and electric motors',
+   sw:{alt:'Video: boti yenye sanduku la betri na injini za umeme, kando ya tishari lenye paneli za sola.',cap:'Kando ya tishari la sola, pamoja na betri na injini za umeme'}}],xray:1,at:[-2.45,.9,.6],from:[-4.6,2.5,3.7],look:[-2.4,.5,.2],html:`
   <p>There are three ways to charge the boat:</p>
   <ul><li><b>Solar barge</b>The main charge, while the boat is moored. The barge has three panels and is planned to grow to six.</li>
   <li><b>Canopy panels</b>A top-up through the day, even on the move.</li>
   <li><b>Mains charger</b>The backup. It fills one battery bank in about six hours.</li></ul>
   <p>A charge controller in the locker beside the seats manages the solar power, and a monitor shows the battery level on a phone.</p>
-  <figure><img src="info/solar-barge.jpg" width="1200" height="900" alt="A person wiring a control box under three solar panels on a floating barge beside a beach."><figcaption>Wiring the solar barge</figcaption></figure>
+  <!--gallery-->
   <div class="range" role="img" aria-label="Share of one battery bank charged in a day: 60 to 90 percent from the solar barge, about 40 percent from the canopy panels."><b>Share of one battery bank filled in a day</b>
    <span>Solar barge, three panels (measured)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 to 90%</em></div>
    <span>Canopy panels (estimated)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">about 40%</em></div>
@@ -301,7 +323,7 @@ const INFO=[
   <p>About 90% of local transport in the archipelago is by sea, and many of the boat operators are young. The cooperative aims to help its members learn boat, solar and business skills, own their boats together and share the profits fairly.</p>
   <p>They plan to carry passengers and cargo, and to collect plastic waste for recycling. The Flipflopi Project supports them with training, mentoring and boat design.</p>`},
  {id:'finland',label:'',title:'Supported by Finland',at:[-4.18,2.34,-.82],from:[-7.2,2.7,-3.5],look:[-4,1.9,-.6],html:`
-  <p>This project is supported by the Embassy of Finland in Nairobi, through its Fund for Local Cooperation. We are grateful for their support.</p>
+  <img class="logo round" src="info/finland.jpg" width="399" height="399" alt="Logo of the Embassy of Finland"><p>This project is supported by the Embassy of Finland in Nairobi, through its Fund for Local Cooperation. We are grateful for their support.</p>
   <p>The funding has helped to train the cooperative's members and to design and build this boat.</p>`},
  {id:'testing',video:'info/testing.mp4',poster:'info/testing.jpg',label:'Testing',title:'Testing',insta:'Dgz42ytC2n6',html:'<p>An early test on the water, with two of the four solar panels fitted.</p>',at:[4.3,1.75,0],from:[9.6,2.9,5.2],look:[3,1,0]},
  {id:'launching',video:'info/launching.mp4',poster:'info/launching.jpg',label:'Launching',title:'Launching',insta:'DgHL75JuoUA',html:'<p>Launch day, from the workshop to the water.</p>',at:[3.05,.85,.72],from:[9.6,2.9,5.2],look:[3,1,0]},
@@ -327,41 +349,49 @@ function post(d){const u='https://www.instagram.com/reel/'+d.insta+'/',t=said(d)
 function feed(d){const u='https://www.instagram.com/'+d.profile+'/',sw=lang==='sw';
   return said(d).html+(EXT==='json'?'':`<iframe class="prof" src="${u}embed/" title="${sw?'Machapisho ya karibuni kwenye Instagram':'Recent Instagram posts'}" loading="lazy"></iframe>`)
    +`<a class="igo" href="${u}" target="_blank" rel="noopener">${IG}${sw?'Fuata ushirika kwenye Instagram':'Follow the cooperative on Instagram'}</a>`}
+// Swipe-through gallery for a dot with `slides`. Swipe, or use the arrows underneath.
+const SLOT='<!--gallery-->';   // put this in the html to place the gallery there; otherwise it goes at the end
+function gallery(d){const sw=lang==='sw',many=d.slides.length>1;
+  return `<div class="gal" role="group" aria-label="${sw?'Picha na video':'Pictures and video'}"><div class="track" tabindex="0">${d.slides.map(x=>{const t=sw&&x.sw||x;
+    return `<figure>${/\.mp4$/.test(x.src)?`<video src="${x.src}" poster="${x.poster||''}" controls playsinline preload="none" aria-label="${esc(t.alt)}"></video>`:`<img src="${x.src}" alt="${esc(t.alt)}">`}<figcaption>${esc(t.cap)}</figcaption></figure>`}).join('')}</div>
+   ${many?`<div class="step"><button data-step="-1" aria-label="${sw?'Iliyotangulia':'Previous'}">‹</button><span aria-live="polite"></span><button data-step="1" aria-label="${sw?'Inayofuata':'Next'}">›</button></div>`:''}</div>`}
+function startGallery(){const g=$('body').querySelector('.gal');if(!g)return;const tr=g.firstElementChild,all=[...tr.children],step=g.querySelector('.step');let at=-1;
+  const now=()=>Math.max(0,Math.min(all.length-1,Math.round(tr.scrollLeft/(tr.clientWidth||1))));
+  const mark=()=>{const i=now();if(i===at)return;at=i;all.forEach((x,k)=>{if(k!==i)x.querySelector('video')?.pause()});
+    if(step){step.children[1].textContent=`${i+1} / ${all.length}`;step.children[0].disabled=!i;step.children[2].disabled=i===all.length-1}};
+  tr.addEventListener('scroll',mark,{passive:true});mark();
+  step?.addEventListener('click',e=>{const n=+e.target.closest('button')?.dataset.step;if(n)tr.scrollTo({left:(now()+n)*tr.clientWidth,behavior:still.matches?'auto':'smooth'})})}
 // The Flipflopi logo at the top of the page. Its Swahili is in SW below.
-const ABOUT={id:'flipflopi',title:'The Flipflopi Project',el:$('ff'),html:`<p><b>The Flipflopi Project</b> is an East African circular economy movement, born on Lamu Island in 2016.</p>
-  <p>We built the world's first sailing dhow from 100% recycled plastic and <b>30,000 discarded flip-flops</b>.</p>
-  <p>We work to end single-use plastics through education, heritage boat-building with recycled plastic, and campaigning for better laws.</p>
-  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="A dhow covered in a patchwork of colourful flip-flop pieces sails past green hills, its crew waving from the bow."><figcaption>The Flipflopi dhow under sail</figcaption></figure>`};
+const ABOUT={id:'flipflopi',title:'The Flipflopi Project',el:$('ff'),html:`<p><a href="https://www.theflipflopi.com/" target="_blank" rel="noopener">The Flipflopi Project</a> is an East African movement with a mission to end single-use plastics and ensure all other plastics directly contribute to dignified circular societies and a healthy environment.</p>
+  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="A dhow covered in a patchwork of colourful flip-flop pieces sails past green hills, its crew waving from the bow."><figcaption>Flipflopi Ndogo, the world's first sailing dhow made from 100% recycled plastic</figcaption></figure>`};
 const ours=()=>`<a class="igo" href="https://www.instagram.com/theflipflopi/" target="_blank" rel="noopener">${IG}${lang==='sw'?'Tufuate kwenye Instagram':'Follow us on Instagram'}</a>`;
 let open=null,dotsOn=true,shift={x:0,y:0};
 const SW={
  engine:{label:'Injini',title:'Injini ya umeme',html:`<p>Boti hii imeundwa kutumia injini ya umeme ya kufungwa nyuma. Karibu haina kelele kabisa, haitoi moshi na haihitaji petroli.</p>
   <p>Tumejaribu injini ya ePropulsion Navy 6 kwenye boti kadhaa.</p>
-  <p>Pia tunajaribu njia nyingine, zikiwemo mota za umeme zinazowekwa kwenye injini za kawaida za petroli ili kuzigeuza ziwe za umeme.</p>
-  <figure><img src="info/electric-outboard.jpg" width="1000" height="667" alt="Watu sita waliovaa maboya ya rangi ya machungwa kwenye boti ndogo yenye injini ya umeme nyuma."><figcaption>Kujaribu injini ya umeme majini</figcaption></figure>`},
- solar:{label:'Paneli za sola',title:'Paa la sola',html:`<p>Paa hili hutoa kivuli na kusaidia kuchaji betri. Lina paneli nne za sola zinazopinda, kila moja ya wati 580, jumla takriban kilowati 2.3.</p>
-  <p>Paneli zinazopinda ni nyepesi, takriban kilo 7 kila moja, na hufuata umbo la paa.</p>
-  <p>Betri hupata chaji kuu kutoka kwa paneli za sola zilizo kwenye tishari letu. Paneli za kwenye boti huziongezea chaji mchana kutwa, hivyo boti inaweza kwenda mbali zaidi.</p>
-  <figure><img src="info/solar-canopy.jpg" width="1200" height="675" alt="Boti ya mbao iliyobeba magunia, yenye paneli za sola zilizopindwa juu ya paa."><figcaption>Paneli zinazopinda kwenye paa la boti nyingine</figcaption></figure>
+  <p>Pia tunajaribu njia nyingine, zikiwemo mota za umeme zinazowekwa kwenye injini za kawaida za petroli ili kuzigeuza ziwe za umeme.</p>`},
+ solar:{label:'Paneli za sola',title:'Paa la sola',html:`<p>Paa hili hutoa kivuli na kusaidia kuchaji betri. Lina paneli nne za sola zinazopinda, kila moja ya wati 580.</p>
+  <p>Paneli zinazopinda ni nyepesi, takriban kilo 7 kila moja, na hupinda kufuata umbo la paa la boti.</p>
+  <p>Paneli hizi huongeza umbali wa safari: huziongezea betri za boti chaji mchana kutwa, hivyo boti inaweza kwenda mbali zaidi.</p>
+  <!--gallery-->
   <div class="range" role="img" aria-label="Makadirio ya umbali kwa seti moja ya betri: km 25 hadi 55 bila paneli za paa, km 35 hadi 75 zikiwepo."><b>Makadirio ya umbali kwa seti moja ya betri</b>
    <span>Bila paneli za paa</span><div><i style="margin-left:31.25%;width:37.5%;background:#7c98a5"></i><em style="left:70%">km 25 hadi 55</em></div>
    <span>Pamoja na paneli za paa</span><div><i style="margin-left:43.75%;width:50%"></i><em class="in" style="left:43.75%;width:50%">km 35 hadi 75</em></div>
    <small>Kipimo ni km 0 hadi 80. Makadirio yametokana na majaribio ya injini kwenye boti nyingine; ukienda polepole unafika mbali zaidi.</small></div>`},
- hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa mbao za plastiki iliyorejelezwa badala ya mbao za miti. Tunakadiria kuwa ina takriban tani 1.5 za plastiki. Paa, watu na vifaa vimefichwa hapa ili uione vizuri.</p>
+ hull:{label:'Bodi',title:'Bodi ya plastiki iliyorejelezwa',html:`<p>Bodi ya boti imejengwa kwa takriban tani 1.5 za mbao na mihimili ya plastiki iliyorejelezwa badala ya mbao za miti.</p>
   <p>Muundo huu wa mita 8.5 umetokana na boti ya kawaida ya uvuvi iliyochapishwa na FAO, Shirika la Chakula na Kilimo la Umoja wa Mataifa. Plastiki hupinda zaidi sana kuliko mbao za miti, kwa hiyo inahitaji mataruma mengi zaidi yaliyokaribiana.</p>
-  <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p>
-  <figure><img src="info/hull-planking.jpg" width="688" height="530" alt="Mbao nyeusi za plastiki iliyorejelezwa zikiwa zimefungwa chini ya bodi ya boti iliyopinduliwa."><figcaption>Bodi hii ikiwa imepinduliwa karakanani, mbao za chini zikiwekwa</figcaption></figure>`},
- batteries:{label:'Betri',title:'Betri',html:`<p>Seti mbili za betri za lithiamu zimewekwa ndani ya viti, chini kwenye boti ili kusaidia boti itulie. Hapa boti inaonyeshwa kama kioo ili uweze kuziona.</p>
+  <p>Plastiki haiozi. Ubao ulioharibika unaweza kubadilishwa peke yake, na mbao za zamani zinaweza kuyeyushwa kutengeneza mpya.</p>`},
+ batteries:{label:'Betri',title:'Betri',html:`<p>Seti mbili za betri za lithiamu zimewekwa ndani ya viti, chini kwenye boti ili kuzilinda na kusaidia boti itulie.</p>
   <p>Kila seti ina betri nne za volti 12 zilizounganishwa kutoa volti 48, na huhifadhi takriban kWh 10.</p>
   <p>Ni za aina ya lithiamu chuma fosfati, ambayo ni thabiti zaidi kwenye joto kuliko aina nyingine za lithiamu. Uzito wake ni takriban theluthi moja ya betri za asidi na risasi, na zinaweza kuchajiwa mara nyingi zaidi.</p>
-  <p>Vifaa vya elektroniki ndani ya kila betri huilinda isichajiwe kupita kiasi, isiishe kabisa na isipate joto kupita kiasi.</p>
+  <p>Vifaa vya elektroniki ndani ya kila betri huzilinda zisichajiwe kupita kiasi, zisiishe kabisa na zisipate joto kupita kiasi.</p>
   <figure><img src="info/batteries.jpg" width="1200" height="800" alt="Betri nyeusi za lithiamu za volti 12 zilizounganishwa kwa nyaya nene za rangi ya machungwa kwenye boti."><figcaption>Betri za lithiamu zikijaribiwa kwenye boti yetu ya teksi ya umeme</figcaption></figure>`},
  charging:{label:'Kuchaji',title:'Kuchaji',html:`<p>Kuna njia tatu za kuchaji boti:</p>
   <ul><li><b>Tishari la sola</b>Chaji kuu, boti ikiwa imefungwa. Tishari lina paneli tatu na imepangwa ziongezwe hadi sita.</li>
   <li><b>Paneli za paa</b>Huongeza chaji mchana kutwa, hata safarini.</li>
   <li><b>Chaja ya umeme wa gridi</b>Ya akiba. Hujaza seti moja ya betri kwa takriban saa sita.</li></ul>
   <p>Kidhibiti chaji kilicho kwenye sanduku kando ya viti husimamia umeme wa sola, na kifaa cha kupimia huonyesha kiwango cha betri kwenye simu.</p>
-  <figure><img src="info/solar-barge.jpg" width="1200" height="900" alt="Mtu akiunganisha nyaya chini ya paneli tatu za sola kwenye tishari kando ya ufuo."><figcaption>Kuunganisha nyaya za tishari la sola</figcaption></figure>
+  <!--gallery-->
   <div class="range" role="img" aria-label="Sehemu ya seti moja ya betri inayojazwa kwa siku: asilimia 60 hadi 90 kutoka tishari la sola, takriban asilimia 40 kutoka paneli za paa."><b>Sehemu ya seti moja ya betri inayojazwa kwa siku</b>
    <span>Tishari la sola, paneli tatu (imepimwa)</span><div><i style="width:60%"></i><i class="more" style="left:60%;width:30%"></i><em class="in" style="left:0;width:60%">60 hadi 90%</em></div>
    <span>Paneli za paa (makadirio)</span><div><i style="width:37.5%;background:#7c98a5"></i><em style="left:40%">takriban 40%</em></div>
@@ -369,14 +399,12 @@ const SW={
  kenya:{label:'',title:'Ushirika unaoongozwa na vijana',html:`<img class="logo" src="info/lamu-bahari-logo.png" width="514" height="296" alt="Lamu Bahari Maritime Cooperative"><p>Boti hii ni ya Lamu Bahari, ushirika unaoongozwa na vijana katika visiwa vya Lamu, pwani ya kaskazini mwa Kenya.</p>
   <p>Takriban asilimia 90 ya usafiri katika visiwa hivi hufanyika baharini, na waendeshaji boti wengi ni vijana. Ushirika unalenga kuwasaidia wanachama kujifunza ujuzi wa boti, sola na biashara, kumiliki boti zao kwa pamoja na kugawana faida kwa haki.</p>
   <p>Wanapanga kubeba abiria na mizigo, na kukusanya taka za plastiki ili zirejelezwe. Mradi wa Flipflopi unawasaidia kwa mafunzo, ushauri na usanifu wa boti.</p>`},
- finland:{label:'',title:'Kwa msaada wa Ufini',html:`<p>Mradi huu unasaidiwa na Ubalozi wa Ufini jijini Nairobi, kupitia Mfuko wake wa Ushirikiano wa Ndani. Tunashukuru kwa msaada wao.</p>
+ finland:{label:'',title:'Kwa msaada wa Ufini',html:`<img class="logo round" src="info/finland.jpg" width="399" height="399" alt="Nembo ya Ubalozi wa Ufini"><p>Mradi huu unasaidiwa na Ubalozi wa Ufini jijini Nairobi, kupitia Mfuko wake wa Ushirikiano wa Ndani. Tunashukuru kwa msaada wao.</p>
   <p>Ufadhili huu umesaidia kuwafunza wanachama wa ushirika na kusanifu na kujenga boti hii.</p>`},
  testing:{label:'Majaribio',title:'Majaribio',html:'<p>Jaribio la mapema majini, boti ikiwa na paneli mbili kati ya nne za sola.</p>'},
  launching:{label:'Uzinduzi',title:'Uzinduzi',html:'<p>Siku ya uzinduzi, kutoka karakanani hadi majini.</p>'},
- flipflopi:{title:'Mradi wa Flipflopi',html:`<p><b>Mradi wa Flipflopi</b> ni vuguvugu la uchumi wa mzunguko la Afrika Mashariki, lililoanzishwa katika Kisiwa cha Lamu mwaka 2016.</p>
-  <p>Tulijenga jahazi la kwanza duniani la matanga kwa plastiki iliyorejelezwa kwa asilimia 100 na <b>ndala 30,000 zilizotupwa</b>.</p>
-  <p>Tunafanya kazi kukomesha plastiki zinazotumika mara moja tu, kupitia elimu, ujenzi wa boti za jadi kwa plastiki iliyorejelezwa, na kampeni za kupata sheria bora.</p>
-  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="Jahazi lililofunikwa kwa vipande vya rangi vya ndala likisafiri kwa matanga, wafanyakazi wake wakipunga mikono."><figcaption>Jahazi la Flipflopi likisafiri kwa matanga</figcaption></figure>`},
+ flipflopi:{title:'Mradi wa Flipflopi',html:`<p><a href="https://www.theflipflopi.com/" target="_blank" rel="noopener">Mradi wa Flipflopi</a> ni vuguvugu la Afrika Mashariki lenye dhamira ya kukomesha plastiki zinazotumika mara moja tu, na kuhakikisha plastiki nyingine zote zinachangia moja kwa moja jamii za mzunguko zenye heshima na mazingira yenye afya.</p>
+  <figure><img src="info/flipflopi-dhow.jpg" width="1000" height="1056" alt="Jahazi lililofunikwa kwa vipande vya rangi vya ndala likisafiri kwa matanga, wafanyakazi wake wakipunga mikono."><figcaption>Flipflopi Ndogo, jahazi la kwanza duniani la matanga lililotengenezwa kwa plastiki iliyorejelezwa kwa asilimia 100</figcaption></figure>`},
  help:{title:'Jinsi ya kutumia',html:`<ul>
   <li><b>Tazama pande zote</b>Buruta kwa kidole kimoja, au kwa kipanya. Endelea kuburuta juu ili kuona chini ya bodi.</li>
   <li><b>Kuza au punguza</b>Bana au tanua kwa vidole viwili, au zungusha gurudumu la kipanya.</li>
@@ -395,7 +423,7 @@ function setLang(l){lang=l;const n=l==='sw'?1:0;document.documentElement.lang=l;
   $('made').firstChild.data=n?'Imechorwa kwa ':'Modelled in ';$('infoX').setAttribute('aria-label',n?'Funga':'Close');$('ff').setAttribute('aria-label',n?'Kuhusu Mradi wa Flipflopi':'About The Flipflopi Project');$('help').setAttribute('aria-label',n?'Jinsi ya kutumia ukurasa huu':'How to use this page');
   for(const d of INFO){const t=said(d);d.lab.textContent=t.label;d.w=undefined;d.el.setAttribute('aria-label',(t.label||t.title)+(n?': maelezo zaidi':': more information'))}
   if(open)fill(open);try{localStorage.setItem('boat-lang',l)}catch{}}
-function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=d===ABOUT?t.html+ours():d.insta?post(d):d.profile?feed(d):t.html}
+function fill(d){const t=said(d);$('infoT').textContent=t.title;$('body').innerHTML=d===ABOUT?t.html+ours():d.insta?post(d):d.profile?feed(d):(d.slides?t.html.includes(SLOT)?t.html.replace(SLOT,()=>gallery(d)):t.html+gallery(d):t.html);startGallery()}
 const spot=new THREE.Vector3(),Zaxis=new THREE.Vector3(0,0,1);let barH=0;
 for(const d of INFO){const b=d.el=document.createElement('button');b.className='dot';b.id='dot-'+d.id;if(d.insta)b.innerHTML=IG;b.append(d.lab=document.createElement('span'));d.lab.textContent=d.label;b.setAttribute('aria-label',(d.label||d.title)+': more information');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openInfo(d);$('dots').append(b)}
 // See-through boat, to show what is hidden in the seats
@@ -409,7 +437,7 @@ async function bare(on){(await groups.boat).traverse(o=>{if(o.isMesh&&o.userData
 async function look(d){const a=open?.xray?'x':open?.bare?'b':'',z=d?.xray?'x':d?.bare?'b':'';if(a===z)return;if(a==='x')await xray(false);if(a==='b')await bare(false);if(z==='x')await xray(true);if(z==='b')await bare(true)}
 function openInfo(d){look(d);open=d;fill(d);$('info').hidden=false;$('info').scrollTop=0;$('infoT').focus({preventScroll:true});
   if(d.from)mark();if(d.from)flyTo(new THREE.Vector3(...d.from),new THREE.Vector3(...d.look))}
-function closeInfo(){if(!open)return;const d=open;look(null);open=null;$('info').hidden=true;if(d.insta||d.profile)$('body').replaceChildren();if(d===HELP||d===ABOUT||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
+function closeInfo(){if(!open)return;const d=open;look(null);open=null;$('info').hidden=true;if(d.insta||d.profile||d.slides)$('body').replaceChildren();if(d===HELP||d===ABOUT||dotsOn){d.el.hidden=false;d.el.focus({preventScroll:true})}else $('dotsBtn').focus({preventScroll:true})}
 $('langBtn').onclick=()=>{setLang(lang==='sw'?'en':'sw');try{history.replaceState(null,'','#'+want+(lang==='sw'?'-sw':''))}catch{}};
 {let l=/(^#|-)sw$/.test(location.hash)?'sw':'';try{l||=localStorage.getItem('boat-lang')}catch{}if(l==='sw')setLang('sw')}
 $('infoX').onclick=closeInfo;
