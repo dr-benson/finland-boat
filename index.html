@@ -44,23 +44,21 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff}
 </div>
 <div id="load" role="status"><span id="msg">Loading the boat…</span><div><i id="p"></i></div></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<!-- three.js r170 with OrbitControls and GLTFLoader, kept beside this page so nothing else has to load -->
+<script src="three-r170.js"></script>
 <script>
-// If the 3D library itself cannot load, say so rather than sit on the progress bar.
-addEventListener('error',e=>{if(!window.started)document.getElementById('msg').textContent='The 3D view could not load. Check your connection and reload.'},true);
-</script>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-window.started=true;
+// If anything fails, say what, so it can be fixed from a phone.
+function fail(t,e){const m=document.getElementById('msg');m.textContent=t;if(e){const d=document.createElement('small');d.style.cssText='display:block;max-width:300px;margin-top:8px;overflow-wrap:anywhere';d.textContent=String(e.message||e).slice(0,200);m.append(d)}}
+(async()=>{
+if(!window.THREE)return fail('The 3D library file (three-r170.js) did not load. Reload to try again.');
+const {OrbitControls,GLTFLoader}=THREE;
 const $=i=>document.getElementById(i),OPTS=['passengers','cargo','tourists'];
 const EXT='glb';                       // model file extension
 const KB={boat:2214,scene:144,passengers:1109,cargo:1584,tourists:1520};   // for the progress bar
 const canvas=$('c');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
-catch(e){$('msg').textContent='This browser cannot show 3D (WebGL is off).';throw e}
+catch(e){return fail('This browser could not start 3D graphics.',e)}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.NoToneMapping;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -224,9 +222,10 @@ try{
     const g=new THREE.PMREMGenerator(renderer);scene.environment=g.fromEquirectangular(t).texture;g.dispose()});
   await Promise.all([sky,...need.map(k=>load(k,prog))]);await show(first);
   renderer.setAnimationLoop(frame);$('load').classList.add('off');window.ready=true;
-}catch(e){console.error(e);$('msg').textContent='The model could not load. Check your connection and reload.'}
+}catch(e){console.error(e);fail('The model could not load. Check your connection and reload.',e)}
 // Handle for testing and for anyone extending the page.
 window.viewer={camera,ctl,renderer,view,show};
+})().catch(e=>{console.error(e);fail('The 3D view stopped with an error.',e)});
 </script>
 </body>
 </html>
